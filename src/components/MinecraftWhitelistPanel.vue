@@ -128,8 +128,8 @@ async function bind() {
     account.value = (await api.bindMinecraft(minecraftName.value)).account
     minecraftName.value = ''
   } catch (e) {
-    error.value = e.message
     await loadAccount().catch(() => {})
+    error.value = e.message
   } finally {
     busy.value = false
   }
