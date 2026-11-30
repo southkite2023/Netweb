@@ -413,6 +413,42 @@
       },
       "supplemental_banners": [
         {
+          "id": "genshin-7.2-natlan-weapons",
+          "name": "「炎天铸名」集录祈愿武器 · 溢彩心念、星鹫赤羽、岩峰巡歌、冲浪时光、山王长牙",
+          "start": "2026-11-24T18:00:00+08:00",
+          "end": "2026-12-15T14:59:00+08:00",
+          "certainty": {
+            "start": "confirmed",
+            "end": "confirmed"
+          },
+          "provider": "原神 国服官方公告",
+          "url": "https://www.taptap.cn/moment/873886359838786200",
+          "sources": [
+            "https://ys.mihoyo.com/main/news/detail/167388",
+            "https://img2-tc.tapimg.com/moment/etag/tc_1795403565506_33f8c60f0fe22b74.jpg"
+          ],
+          "note": "国服官方公告及原图确认的北京时间；不由周期或相邻卡池推算。 与角色同属本期集录祈愿，按武器筛选单独提醒；不是「神铸赋形」。",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "id": "genshin-7.2-natlan",
+          "name": "「炎天铸名」集录祈愿 · 瓦雷莎、恰斯卡、希诺宁、玛拉妮、基尼奇",
+          "start": "2026-11-24T18:00:00+08:00",
+          "end": "2026-12-15T14:59:00+08:00",
+          "certainty": {
+            "start": "confirmed",
+            "end": "confirmed"
+          },
+          "provider": "原神 国服官方公告",
+          "url": "https://www.taptap.cn/moment/873886359838786200",
+          "sources": [
+            "https://ys.mihoyo.com/main/news/detail/167388",
+            "https://img2-tc.tapimg.com/moment/etag/tc_1795403565506_33f8c60f0fe22b74.jpg"
+          ],
+          "note": "国服官方公告及原图确认的北京时间；不由周期或相邻卡池推算。 官方第二期原图的集录祈愿栏目确认名单，官网独立公告交叉确认；本条为角色定轨提醒，与武器定轨分列。",
+          "checked_on": "2026-11-30"
+        },
+        {
           "id": "genshin-7.2-2-weapons",
           "name": "「神铸赋形」武器祈愿（朏魄含光、霜结的誓金枝）",
           "start": "2026-11-24T18:00:00+08:00",
@@ -457,21 +493,6 @@
             "https://genshin.hoyoverse.com/m/en/news/detail/167098"
           ],
           "note": "角色祈愿「万序衍盈」「众水的颂诗」与武器祈愿「神铸赋形」同期开启。11月4日版本更新后开放，开始提醒按日期记录。"
-        },
-        {
-          "id": "genshin-7.2-natlan",
-          "name": "7.2 纳塔集录祈愿（联合卡池）",
-          "start": null,
-          "end": null,
-          "certainty": {},
-          "provider": "原神 国服官方公告",
-          "url": "https://www.taptap.cn/moment/873886359838786200",
-          "sources": [
-            "https://bannerhistory.app/zh/genshin-pickup-history",
-            "https://bannerschedule.com/zh/genshin/7-2-banners/"
-          ],
-          "note": "11月23日国服官方第二期公告确认将开启「炎天铸名」集录祈愿。旧社区来源的第一期排期不再作为依据；集录池的独立时间与角色、武器名单仍待逐项核对原图，暂不生成提醒。",
-          "checked_on": "2026-11-30"
         }
       ]
     },
@@ -2022,6 +2043,42 @@
       },
       "supplemental_banners": [
         {
+          "id": "wuwa-38-memory-weapons",
+          "name": "「回响铸忆Ⅱ」武器忆旅唤取",
+          "start": "2026-11-12",
+          "end": "2026-12-21T11:59:00+08:00",
+          "certainty": {
+            "start": "confirmed",
+            "end": "confirmed"
+          },
+          "provider": "鸣潮 国服官方版本资讯",
+          "url": "https://mc.kurogames.com/main/news/detail/5748",
+          "sources": [
+            "https://www.taptap.cn/moment/867816359541605343",
+            "https://media-cdn-mingchao.kurogame.com/akiwebsite/website2.0/images/1794153600000/nsdxxhthbksko6wzfo-1794208731477.png"
+          ],
+          "note": "官网原图「忆旅唤取」独立栏目确认为3.8版本更新后至2026年12月21日11:59（服务器时间）；国服按北京时间记录。更新后没有精确开始钟点，仅生成11月12日全天起点提醒。",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "id": "wuwa-38-memory-characters",
+          "name": "「忆旅回响Ⅱ」角色忆旅唤取",
+          "start": "2026-11-12",
+          "end": "2026-12-21T11:59:00+08:00",
+          "certainty": {
+            "start": "confirmed",
+            "end": "confirmed"
+          },
+          "provider": "鸣潮 国服官方版本资讯",
+          "url": "https://mc.kurogames.com/main/news/detail/5748",
+          "sources": [
+            "https://www.taptap.cn/moment/867816359541605343",
+            "https://media-cdn-mingchao.kurogame.com/akiwebsite/website2.0/images/1794153600000/nsdxxhthbksko6wzfo-1794208731477.png"
+          ],
+          "note": "官网原图「忆旅唤取」独立栏目确认为3.8版本更新后至2026年12月21日11:59（服务器时间）；国服按北京时间记录。更新后没有精确开始钟点，仅生成11月12日全天起点提醒。",
+          "checked_on": "2026-11-30"
+        },
+        {
           "id": "wuwa-38-phase2-weapons",
           "name": "3.8 第二期武器 · 天之苍苍、栖霞饮露、灼霜",
           "start": "2026-12-03T10:00:00+08:00",
@@ -2091,6 +2148,21 @@
         }
       ],
       "supplemental_dates": [
+        {
+          "id": "wuwa-eternal-embers-20261222",
+          "name": "「永明的烬焰」年度篇章上线",
+          "start": "2026-12-22",
+          "end": null,
+          "certainty": {
+            "start": "confirmed"
+          },
+          "provider": "鸣潮 国服官方公告",
+          "url": "https://www.taptap.cn/moment/872064012039228651",
+          "sources": [],
+          "note": "官方年度篇章预告明确12月22日上线，发帖年份为2026；没有公布具体钟点，只生成日期提醒。本来源未写版本号，不由媒体称呼补写3.9或4.0，也不由3.8活动截止推算。",
+          "checked_on": "2026-11-30",
+          "event_type": "version_update"
+        },
         {
           "id": "wuwa-38-preview",
           "name": "3.8版本前瞻通讯",

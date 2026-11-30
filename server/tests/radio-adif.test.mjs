@@ -46,6 +46,51 @@ test('ASCII export preserves UTC seconds, MHz precision, Unicode station text an
   assert.throws(()=>parseOne(contact({APP_YUASHIE_TEXT:Buffer.from('{"userId":2}').toString('base64')})),/Invalid Yuashie/)
 })
 
+test('ADIF decimal notation accepts omitted zeros while rejecting signs, locale and exponent formats', () => {
+  const item = parseOne(contact({ FREQ:'.472', TX_PWR:'.5', RX_PWR:'010.' }))
+  assert.equal(item.frequencyMHz,0.472)
+  assert.equal(item.powerSentW,0.5)
+  assert.equal(item.powerReceivedW,10)
+  assert.equal(parseOne(contact({ FREQ:'00014.074000', TX_PWR:'0.' })).powerSentW,0)
+  for (const value of ['.', '+14.074', '-14.074', '14,074', '1e2', '0x14', '14.07.4', ' 14.074']) {
+    assert.throws(() => parseOne(contact({ FREQ:value })), value)
+  }
+  assert.equal(parseOne(contact({FREQ:'14.0740000000',TX_PWR:'.5000000000'})).powerSentW,0.5)
+  for (const fields of [{ FREQ:'.0000001' }, { TX_PWR:'.001' }, { RX_PWR:'-1' }, {FREQ:'14.0740000001'}, {TX_PWR:'0.0000000001'}]) {
+    assert.throws(() => parseOne(contact(fields)), JSON.stringify(fields))
+  }
+})
+
+test('independent adif-io export imports UTC, decimal precision, QSL and station ownership correctly', async () => {
+  const content = await readFile(new URL('./fixtures/radio-adif-adif-io-0.6.1.adi',import.meta.url),'utf8')
+  const rows = parseAdi(content).map(row => normalizeAdi(row,own))
+  assert.equal(rows.length,3)
+  assert.deepEqual([rows[0].item.date,rows[0].item.time,rows[0].item.frequencyMHz,rows[0].item.powerSentW],['2027-01-01','07:59:59',0.472,0.5])
+  assert.equal(rows[0].item.notes,'Length-delimited <EOR> note')
+  assert.equal(rows[1].item.mode,'FT4'); assert.equal(rows[1].item.rstReceived,'+05'); assert.equal(rows[1].item.qslSent,true)
+  assert.equal(rows[2].item.mode,'D-STAR'); assert.equal(rows[2].item.rig,'Own rig'); assert.match(rows[2].warnings.join(' '),/RIG/)
+})
+
+test('standard modes and submodes keep portable MODE/SUBMODE fields on export', () => {
+  const examples = [['OLIVIA','OLIVIA 16/1000'],['DYNAMIC','VARA FM 9600'],['FSK','SCAMP_FAST'],['MTONE','SCAMP_OO'],['OFDM','RIBBIT_SMS'],['JT9','JT9E FAST'],['PSK','8PSK125F']]
+  for (const [mode,submode] of examples) {
+    const item = parseOne(contact({ MODE:mode,SUBMODE:submode }))
+    assert.equal(item.mode,submode)
+    const out = exportAdi([{my_callsign:'BG8ABC',remote_callsign:item.remoteCallsign,date:item.date,qso_time:item.time,frequency_mhz:item.frequencyMHz,mode:item.mode}])
+    const record = parseAdi(out.content)[0]
+    assert.equal(record.fields.MODE,mode); assert.equal(record.fields.SUBMODE,submode)
+    assert.equal(record.fields.APP_YUASHIE_MODE,undefined)
+    assert.equal(parseOne(out.content).mode,submode)
+    assert.throws(() => parseOne(contact({MODE:'SSB',SUBMODE:submode})),/MODE and SUBMODE disagree/)
+  }
+  for (const mode of ['FSK','MTONE','OFDM']) {
+    const out = exportAdi([{my_callsign:'BG8ABC',remote_callsign:'JA1ABC',date:'2026-11-30',qso_time:'12:00:00',frequency_mhz:14.074,mode}])
+    assert.equal(parseAdi(out.content)[0].fields.MODE,mode)
+  }
+  assert.throws(() => parseOne(contact({MODE:' SSB ',SUBMODE:' FT4 '})),/MODE and SUBMODE disagree/)
+  assert.equal(parseOne(contact({MODE:' mfsk ',SUBMODE:' ft4 '})).mode,'FT4')
+})
+
 test('ASCII notes preserve original newlines and the 1000-character limit on export and reimport', () => {
   const row = { my_callsign:'BG8ABC',remote_callsign:'JA1ABC',date:'2026-11-30',qso_time:'12:00:00',frequency_mhz:'14.074000',mode:'FT8' }
   const notesCases = ['a'.repeat(998)+'\n'+'b', 'a'.repeat(997)+'\r\n'+'b', 'before\nliteral <EOR>\r\nafter']

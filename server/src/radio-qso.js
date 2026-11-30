@@ -27,7 +27,7 @@ export function validateQsoPayload(body, profile) {
   const frequencyMHz = Number(body?.frequencyMHz)
   if (!Number.isFinite(frequencyMHz) || frequencyMHz <= 0 || frequencyMHz > 1000000) throw new Error('Invalid frequency.')
   const mode = String(body?.mode || '').trim().toUpperCase()
-  if (!/^[A-Z0-9+/-]{1,20}$/.test(mode)) throw new Error('Invalid mode.')
+  if (!/^[A-Z0-9+/_ -]{1,20}$/.test(mode)) throw new Error('Invalid mode.')
   const text = (value, max, field) => {
     const out = String(value || '').trim()
     if (out.length > max) throw new Error(`${field} is too long.`)

@@ -12,6 +12,7 @@ const registry=JSON.parse(readFileSync('public/assets/calendar/data/wiki-sources
 const {events}=JSON.parse(readFileSync('public/assets/calendar/data/events.json'));
 const imported=events.filter(e=>e.official_supplement&&!e.supplement_batch&&['reverse1999','azurlane','deepspace'].includes(e.game.game_id));
 const expanded=events.filter(e=>e.supplement_batch==='official-cn-20261130-expanded');
+const followup=events.filter(e=>e.supplement_batch==='official-cn-20261130-followup');
 const choose=id=>new Map([[id,{kind:'games',types:['banner'],format:'exact',duration:false,boundaries:'both'}]]);
 
 test('official banner supplements survive a successful monitor refresh and keep distinct stable IDs',()=>{
@@ -107,4 +108,47 @@ test('official precision is retained: maintenance-relative dates are all-day rem
  assert.match(deepspace,/DTSTART;VALUE=DATE:20261106/);
  assert.match(deepspace,/DTSTART:20261123T205900Z/);
  assert.match(deepspace,/历史排期/);
+});
+
+test('independent chronicled and memory pools retain their own identities and weapon filters',()=>{
+ assert.equal(followup.length,9);
+ assert.equal(new Set(events.map(e=>e.id)).size,events.length);
+ for(const e of followup){
+  assert.equal(e.game.server,'cn');assert.equal(e.timezone,'Asia/Shanghai');
+  assert.ok(e.sources.some(s=>s.authority==='official'&&s.url===e.url));
+  assert.ok(mergeOfficialSupplements(events,[]).some(x=>x.id===e.id));
+ }
+ for(const game of ['genshin','wuwa']){
+  const registered=registry.games.find(g=>g.game_id===game);
+  for(const field of ['supplemental_banners','supplemental_dates'])assert.deepEqual(metadata[game][field],registered[field]);
+  const selection=choose(game);
+  assert.equal(makeCalendar(followup,selection).count,4);
+  selection.get(game).weapons=false;
+  const characters=makeCalendar(followup,selection);
+  assert.equal(characters.count,2);
+  assert.doesNotMatch(characters.text,/溢彩心念|回响铸忆/);
+  assert.deepEqual(makeServerCalendar(followup,selection),characters);
+ }
+ // Same-time ordinary and chronicled wishes are separate pools, never date-deduplicated.
+ assert.equal(makeCalendar([...expanded,...followup],choose('genshin')).count,8);
+ const collectionText=makeCalendar(followup,choose('genshin')).text.replace(/\r\n /g,'');
+ assert.match(collectionText,/SUMMARY:原神 · 「炎天铸名」入池/);
+ assert.match(collectionText,/SUMMARY:原神 · 「溢彩心念」「星鹫赤羽」「岩峰巡歌」「冲浪时光」「山王长牙」入池/);
+ const chronicled=metadata.genshin.supplemental_banners.find(r=>r.id==='genshin-7.2-natlan');
+ assert.equal(chronicled.start,'2026-11-24T18:00:00+08:00');
+ assert.equal(chronicled.end,'2026-12-15T14:59:00+08:00');
+ assert.deepEqual(chronicled.certainty,{start:'confirmed',end:'confirmed'});
+});
+
+test('memory-convene dates and announced annual chapter keep official time precision',()=>{
+ const selection=new Map([['wuwa',{kind:'games',types:['banner','version_update'],format:'exact',duration:false,boundaries:'both'}]]);
+ const result=makeCalendar(followup,selection);
+ assert.equal(result.count,5);
+ assert.match(result.text,/DTSTART;VALUE=DATE:20261112/);
+ assert.match(result.text,/DTSTART:20261221T035900Z/);
+ assert.match(result.text,/DTSTART;VALUE=DATE:20261222/);
+ assert.doesNotMatch(result.text,/DTSTART:20261222T/);
+ const annual=followup.find(e=>e.event_type==='version_update');
+ assert.equal(annual.end,null);assert.equal(annual.game.version,undefined);
+ assert.deepEqual(makeServerCalendar(followup,selection),result);
 });

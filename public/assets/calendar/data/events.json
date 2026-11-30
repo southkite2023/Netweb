@@ -9899,6 +9899,321 @@
       "url": "https://ak.hypergryph.com/news/6239",
       "updated_at": "2026-11-30T12:00:43Z",
       "revision": 1
+    },
+    {
+      "id": "71d65bf5-63da-5af2-8f5e-7e99b05cabc6",
+      "category": "game",
+      "game": {
+        "game_id": "genshin",
+        "server": "cn"
+      },
+      "event_type": "banner",
+      "title": "原神 · 「炎天铸名」集录祈愿 · 瓦雷莎、恰斯卡、希诺宁、玛拉妮、基尼奇",
+      "description": "国服官方公告及原图确认的北京时间；不由周期或相邻卡池推算。 官方第二期原图的集录祈愿栏目确认名单，官网独立公告交叉确认；本条为角色定轨提醒，与武器定轨分列。",
+      "calendar_note": "国服官方公告及原图确认的北京时间；不由周期或相邻卡池推算。 官方第二期原图的集录祈愿栏目确认名单，官网独立公告交叉确认；本条为角色定轨提醒，与武器定轨分列。",
+      "boundary": "start",
+      "official_supplement": true,
+      "supplement_batch": "official-cn-20261130-followup",
+      "official_record_id": "genshin-7.2-natlan",
+      "status": "confirmed",
+      "schedule_state": "scheduled",
+      "time_kind": "datetime",
+      "start": "2026-11-24T18:00:00+08:00",
+      "end": null,
+      "timezone": "Asia/Shanghai",
+      "sources": [
+        {
+          "url": "https://www.taptap.cn/moment/873886359838786200",
+          "provider": "原神 国服官方公告",
+          "authority": "official",
+          "checked_at": "2026-11-30T12:49:58Z"
+        }
+      ],
+      "url": "https://www.taptap.cn/moment/873886359838786200",
+      "updated_at": "2026-11-30T12:49:58Z",
+      "revision": 1
+    },
+    {
+      "id": "6f54e824-615a-53a5-8c17-fc5d7f41b5c3",
+      "category": "game",
+      "game": {
+        "game_id": "genshin",
+        "server": "cn"
+      },
+      "event_type": "banner",
+      "title": "原神 · 「炎天铸名」集录祈愿 · 瓦雷莎、恰斯卡、希诺宁、玛拉妮、基尼奇 · 结束提醒",
+      "description": "国服官方公告及原图确认的北京时间；不由周期或相邻卡池推算。 官方第二期原图的集录祈愿栏目确认名单，官网独立公告交叉确认；本条为角色定轨提醒，与武器定轨分列。",
+      "calendar_note": "国服官方公告及原图确认的北京时间；不由周期或相邻卡池推算。 官方第二期原图的集录祈愿栏目确认名单，官网独立公告交叉确认；本条为角色定轨提醒，与武器定轨分列。",
+      "boundary": "end",
+      "official_supplement": true,
+      "supplement_batch": "official-cn-20261130-followup",
+      "official_record_id": "genshin-7.2-natlan",
+      "status": "confirmed",
+      "schedule_state": "scheduled",
+      "time_kind": "datetime",
+      "start": "2026-12-15T14:59:00+08:00",
+      "end": null,
+      "timezone": "Asia/Shanghai",
+      "sources": [
+        {
+          "url": "https://www.taptap.cn/moment/873886359838786200",
+          "provider": "原神 国服官方公告",
+          "authority": "official",
+          "checked_at": "2026-11-30T12:49:58Z"
+        }
+      ],
+      "url": "https://www.taptap.cn/moment/873886359838786200",
+      "updated_at": "2026-11-30T12:49:58Z",
+      "revision": 1
+    },
+    {
+      "id": "9a15400b-65bf-5c9b-aa6a-4b92f4215c98",
+      "category": "game",
+      "game": {
+        "game_id": "genshin",
+        "server": "cn"
+      },
+      "event_type": "banner",
+      "title": "原神 · 「炎天铸名」集录祈愿武器 · 溢彩心念、星鹫赤羽、岩峰巡歌、冲浪时光、山王长牙",
+      "description": "国服官方公告及原图确认的北京时间；不由周期或相邻卡池推算。 与角色同属本期集录祈愿，按武器筛选单独提醒；不是「神铸赋形」。",
+      "calendar_note": "国服官方公告及原图确认的北京时间；不由周期或相邻卡池推算。 与角色同属本期集录祈愿，按武器筛选单独提醒；不是「神铸赋形」。",
+      "boundary": "start",
+      "official_supplement": true,
+      "supplement_batch": "official-cn-20261130-followup",
+      "official_record_id": "genshin-7.2-natlan-weapons",
+      "status": "confirmed",
+      "schedule_state": "scheduled",
+      "time_kind": "datetime",
+      "start": "2026-11-24T18:00:00+08:00",
+      "end": null,
+      "timezone": "Asia/Shanghai",
+      "sources": [
+        {
+          "url": "https://www.taptap.cn/moment/873886359838786200",
+          "provider": "原神 国服官方公告",
+          "authority": "official",
+          "checked_at": "2026-11-30T12:49:58Z"
+        }
+      ],
+      "url": "https://www.taptap.cn/moment/873886359838786200",
+      "updated_at": "2026-11-30T12:49:58Z",
+      "revision": 1,
+      "weapon": true,
+      "weaponNames": [
+        "溢彩心念",
+        "星鹫赤羽",
+        "岩峰巡歌",
+        "冲浪时光",
+        "山王长牙"
+      ]
+    },
+    {
+      "id": "5644676c-3295-5c3c-9921-ec2d7da649c3",
+      "category": "game",
+      "game": {
+        "game_id": "genshin",
+        "server": "cn"
+      },
+      "event_type": "banner",
+      "title": "原神 · 「炎天铸名」集录祈愿武器 · 溢彩心念、星鹫赤羽、岩峰巡歌、冲浪时光、山王长牙 · 结束提醒",
+      "description": "国服官方公告及原图确认的北京时间；不由周期或相邻卡池推算。 与角色同属本期集录祈愿，按武器筛选单独提醒；不是「神铸赋形」。",
+      "calendar_note": "国服官方公告及原图确认的北京时间；不由周期或相邻卡池推算。 与角色同属本期集录祈愿，按武器筛选单独提醒；不是「神铸赋形」。",
+      "boundary": "end",
+      "official_supplement": true,
+      "supplement_batch": "official-cn-20261130-followup",
+      "official_record_id": "genshin-7.2-natlan-weapons",
+      "status": "confirmed",
+      "schedule_state": "scheduled",
+      "time_kind": "datetime",
+      "start": "2026-12-15T14:59:00+08:00",
+      "end": null,
+      "timezone": "Asia/Shanghai",
+      "sources": [
+        {
+          "url": "https://www.taptap.cn/moment/873886359838786200",
+          "provider": "原神 国服官方公告",
+          "authority": "official",
+          "checked_at": "2026-11-30T12:49:58Z"
+        }
+      ],
+      "url": "https://www.taptap.cn/moment/873886359838786200",
+      "updated_at": "2026-11-30T12:49:58Z",
+      "revision": 1,
+      "weapon": true,
+      "weaponNames": [
+        "溢彩心念",
+        "星鹫赤羽",
+        "岩峰巡歌",
+        "冲浪时光",
+        "山王长牙"
+      ]
+    },
+    {
+      "id": "b256c73c-4e11-522b-84f7-05201468bf26",
+      "category": "game",
+      "game": {
+        "game_id": "wuwa",
+        "server": "cn"
+      },
+      "event_type": "banner",
+      "title": "鸣潮 · 「忆旅回响Ⅱ」角色忆旅唤取",
+      "description": "官网原图「忆旅唤取」独立栏目确认为3.8版本更新后至2026年12月21日11:59（服务器时间）；国服按北京时间记录。更新后没有精确开始钟点，仅生成11月12日全天起点提醒。",
+      "calendar_note": "官网原图「忆旅唤取」独立栏目确认为3.8版本更新后至2026年12月21日11:59（服务器时间）；国服按北京时间记录。更新后没有精确开始钟点，仅生成11月12日全天起点提醒。",
+      "boundary": "start",
+      "official_supplement": true,
+      "supplement_batch": "official-cn-20261130-followup",
+      "official_record_id": "wuwa-38-memory-characters",
+      "status": "confirmed",
+      "schedule_state": "scheduled",
+      "time_kind": "date",
+      "start": "2026-11-12",
+      "end": null,
+      "timezone": "Asia/Shanghai",
+      "sources": [
+        {
+          "url": "https://mc.kurogames.com/main/news/detail/5748",
+          "provider": "鸣潮 国服官方版本资讯",
+          "authority": "official",
+          "checked_at": "2026-11-30T12:49:58Z"
+        }
+      ],
+      "url": "https://mc.kurogames.com/main/news/detail/5748",
+      "updated_at": "2026-11-30T12:49:58Z",
+      "revision": 1
+    },
+    {
+      "id": "3a3d1e0e-5530-573d-a62e-56652b6fb5df",
+      "category": "game",
+      "game": {
+        "game_id": "wuwa",
+        "server": "cn"
+      },
+      "event_type": "banner",
+      "title": "鸣潮 · 「忆旅回响Ⅱ」角色忆旅唤取 · 结束提醒",
+      "description": "官网原图「忆旅唤取」独立栏目确认为3.8版本更新后至2026年12月21日11:59（服务器时间）；国服按北京时间记录。更新后没有精确开始钟点，仅生成11月12日全天起点提醒。",
+      "calendar_note": "官网原图「忆旅唤取」独立栏目确认为3.8版本更新后至2026年12月21日11:59（服务器时间）；国服按北京时间记录。更新后没有精确开始钟点，仅生成11月12日全天起点提醒。",
+      "boundary": "end",
+      "official_supplement": true,
+      "supplement_batch": "official-cn-20261130-followup",
+      "official_record_id": "wuwa-38-memory-characters",
+      "status": "confirmed",
+      "schedule_state": "scheduled",
+      "time_kind": "datetime",
+      "start": "2026-12-21T11:59:00+08:00",
+      "end": null,
+      "timezone": "Asia/Shanghai",
+      "sources": [
+        {
+          "url": "https://mc.kurogames.com/main/news/detail/5748",
+          "provider": "鸣潮 国服官方版本资讯",
+          "authority": "official",
+          "checked_at": "2026-11-30T12:49:58Z"
+        }
+      ],
+      "url": "https://mc.kurogames.com/main/news/detail/5748",
+      "updated_at": "2026-11-30T12:49:58Z",
+      "revision": 1
+    },
+    {
+      "id": "4f9c9054-fa51-565d-a864-cfa7189d16e8",
+      "category": "game",
+      "game": {
+        "game_id": "wuwa",
+        "server": "cn"
+      },
+      "event_type": "banner",
+      "title": "鸣潮 · 「回响铸忆Ⅱ」武器忆旅唤取",
+      "description": "官网原图「忆旅唤取」独立栏目确认为3.8版本更新后至2026年12月21日11:59（服务器时间）；国服按北京时间记录。更新后没有精确开始钟点，仅生成11月12日全天起点提醒。",
+      "calendar_note": "官网原图「忆旅唤取」独立栏目确认为3.8版本更新后至2026年12月21日11:59（服务器时间）；国服按北京时间记录。更新后没有精确开始钟点，仅生成11月12日全天起点提醒。",
+      "boundary": "start",
+      "official_supplement": true,
+      "supplement_batch": "official-cn-20261130-followup",
+      "official_record_id": "wuwa-38-memory-weapons",
+      "status": "confirmed",
+      "schedule_state": "scheduled",
+      "time_kind": "date",
+      "start": "2026-11-12",
+      "end": null,
+      "timezone": "Asia/Shanghai",
+      "sources": [
+        {
+          "url": "https://mc.kurogames.com/main/news/detail/5748",
+          "provider": "鸣潮 国服官方版本资讯",
+          "authority": "official",
+          "checked_at": "2026-11-30T12:49:58Z"
+        }
+      ],
+      "url": "https://mc.kurogames.com/main/news/detail/5748",
+      "updated_at": "2026-11-30T12:49:58Z",
+      "revision": 1,
+      "weapon": true
+    },
+    {
+      "id": "b50a3726-8826-5e77-bfea-2f054cc93c4e",
+      "category": "game",
+      "game": {
+        "game_id": "wuwa",
+        "server": "cn"
+      },
+      "event_type": "banner",
+      "title": "鸣潮 · 「回响铸忆Ⅱ」武器忆旅唤取 · 结束提醒",
+      "description": "官网原图「忆旅唤取」独立栏目确认为3.8版本更新后至2026年12月21日11:59（服务器时间）；国服按北京时间记录。更新后没有精确开始钟点，仅生成11月12日全天起点提醒。",
+      "calendar_note": "官网原图「忆旅唤取」独立栏目确认为3.8版本更新后至2026年12月21日11:59（服务器时间）；国服按北京时间记录。更新后没有精确开始钟点，仅生成11月12日全天起点提醒。",
+      "boundary": "end",
+      "official_supplement": true,
+      "supplement_batch": "official-cn-20261130-followup",
+      "official_record_id": "wuwa-38-memory-weapons",
+      "status": "confirmed",
+      "schedule_state": "scheduled",
+      "time_kind": "datetime",
+      "start": "2026-12-21T11:59:00+08:00",
+      "end": null,
+      "timezone": "Asia/Shanghai",
+      "sources": [
+        {
+          "url": "https://mc.kurogames.com/main/news/detail/5748",
+          "provider": "鸣潮 国服官方版本资讯",
+          "authority": "official",
+          "checked_at": "2026-11-30T12:49:58Z"
+        }
+      ],
+      "url": "https://mc.kurogames.com/main/news/detail/5748",
+      "updated_at": "2026-11-30T12:49:58Z",
+      "revision": 1,
+      "weapon": true
+    },
+    {
+      "id": "4eb14d5b-2152-55cf-af38-6a614033ac63",
+      "category": "game",
+      "game": {
+        "game_id": "wuwa",
+        "server": "cn"
+      },
+      "event_type": "version_update",
+      "title": "鸣潮 · 「永明的烬焰」年度篇章上线",
+      "description": "官方年度篇章预告明确12月22日上线，发帖年份为2026；没有公布具体钟点，只生成日期提醒。本来源未写版本号，不由媒体称呼补写3.9或4.0，也不由3.8活动截止推算。",
+      "calendar_note": "官方年度篇章预告明确12月22日上线，发帖年份为2026；没有公布具体钟点，只生成日期提醒。本来源未写版本号，不由媒体称呼补写3.9或4.0，也不由3.8活动截止推算。",
+      "boundary": "start",
+      "official_supplement": true,
+      "supplement_batch": "official-cn-20261130-followup",
+      "official_record_id": "wuwa-eternal-embers-20261222",
+      "status": "confirmed",
+      "schedule_state": "scheduled",
+      "time_kind": "date",
+      "start": "2026-12-22",
+      "end": null,
+      "timezone": "Asia/Shanghai",
+      "sources": [
+        {
+          "url": "https://www.taptap.cn/moment/872064012039228651",
+          "provider": "鸣潮 国服官方公告",
+          "authority": "official",
+          "checked_at": "2026-11-30T12:49:58Z"
+        }
+      ],
+      "url": "https://www.taptap.cn/moment/872064012039228651",
+      "updated_at": "2026-11-30T12:49:58Z",
+      "revision": 1
     }
   ]
 }
