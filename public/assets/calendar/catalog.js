@@ -979,7 +979,70 @@ export const metadata = {
         }
       ]
     },
-    "source_provider": "gameg"
+    "source_provider": "gameg",
+    "supplemental_banners": [
+      {
+        "id": "genshin-7.2-2-weapons",
+        "name": "「神铸赋形」武器祈愿（朏魄含光、霜结的誓金枝）",
+        "start": "2026-11-24T18:00:00+08:00",
+        "end": "2026-12-15T14:59:00+08:00",
+        "certainty": {
+          "start": "confirmed",
+          "end": "confirmed"
+        },
+        "provider": "原神 国服官方公告",
+        "url": "https://www.taptap.cn/moment/873886359838786200",
+        "sources": [],
+        "note": "起止按国服官方公告记录为北京时间；不由卡池周期推算。",
+        "checked_on": "2026-11-30"
+      },
+      {
+        "id": "genshin-7.2-2",
+        "name": "7.2 第二期 · 兹白、莉奈娅",
+        "start": "2026-11-24T18:00:00+08:00",
+        "end": "2026-12-15T14:59:00+08:00",
+        "certainty": {
+          "start": "confirmed",
+          "end": "confirmed"
+        },
+        "provider": "原神 国服官方公告",
+        "url": "https://www.taptap.cn/moment/873886359838786200",
+        "sources": [],
+        "note": "起止按国服官方公告记录为北京时间；不由卡池周期推算。 2026-11-30纠正此前社区预计15:00结束；官方为14:59。",
+        "checked_on": "2026-11-30"
+      },
+      {
+        "id": "genshin-7.2-1",
+        "name": "7.2 第一期 · 米提亚、芙宁娜及「神铸赋形」",
+        "start": "2026-11-04",
+        "end": "2026-11-24T17:59:00+08:00",
+        "certainty": {
+          "start": "confirmed",
+          "end": "confirmed"
+        },
+        "provider": "原神官方公告",
+        "url": "https://genshin.hoyoverse.com/zh-tw/news/detail/167139",
+        "sources": [
+          "https://genshin.hoyoverse.com/m/en/news/detail/167098"
+        ],
+        "note": "角色祈愿「万序衍盈」「众水的颂诗」与武器祈愿「神铸赋形」同期开启。11月4日版本更新后开放，开始提醒按日期记录。"
+      },
+      {
+        "id": "genshin-7.2-natlan",
+        "name": "7.2 纳塔集录祈愿（联合卡池）",
+        "start": null,
+        "end": null,
+        "certainty": {},
+        "provider": "原神 国服官方公告",
+        "url": "https://www.taptap.cn/moment/873886359838786200",
+        "sources": [
+          "https://bannerhistory.app/zh/genshin-pickup-history",
+          "https://bannerschedule.com/zh/genshin/7-2-banners/"
+        ],
+        "note": "11月23日国服官方第二期公告确认将开启「炎天铸名」集录祈愿。旧社区来源的第一期排期不再作为依据；集录池的独立时间与角色、武器名单仍待逐项核对原图，暂不生成提醒。",
+        "checked_on": "2026-11-30"
+      }
+    ]
   },
   "starrail": {
     "label": "GameG · 国服日期",
@@ -1343,7 +1406,86 @@ export const metadata = {
         }
       ]
     },
-    "source_provider": "gameg"
+    "source_provider": "gameg",
+    "supplemental_banners": [
+      {
+        "id": "starrail-47-rerun-cones",
+        "name": "「欢迎来到银河城、花花世界迷人眼、当她决定看见」光锥返场跃迁",
+        "start": "2026-11-11",
+        "end": "2026-12-02T11:59:00+08:00",
+        "certainty": {
+          "start": "confirmed",
+          "end": "confirmed"
+        },
+        "provider": "星穹铁道 国服官方公告",
+        "url": "https://www.taptap.cn/moment/868905398936014841?group_id=311675",
+        "sources": [],
+        "note": "更新后开始，开始钟点未明确；开始仅生成全天日期提醒，结束按公告时刻。国服时间按北京时间记录。",
+        "checked_on": "2026-11-30"
+      },
+      {
+        "id": "starrail-47-reruns",
+        "name": "「银狼LV.999、火花、爻光」角色返场跃迁",
+        "start": "2026-11-11",
+        "end": "2026-12-02T11:59:00+08:00",
+        "certainty": {
+          "start": "confirmed",
+          "end": "confirmed"
+        },
+        "provider": "星穹铁道 国服官方公告",
+        "url": "https://www.taptap.cn/moment/868905398936014841?group_id=311675",
+        "sources": [],
+        "note": "更新后开始，开始钟点未明确；开始仅生成全天日期提醒，结束按公告时刻。国服时间按北京时间记录。",
+        "checked_on": "2026-11-30"
+      },
+      {
+        "id": "starrail-47-aha-cone",
+        "name": "「当第一声『阿哈』响起」光锥跃迁",
+        "start": "2026-11-11",
+        "end": "2026-12-22T15:00:00+08:00",
+        "certainty": {
+          "start": "confirmed",
+          "end": "confirmed"
+        },
+        "provider": "星穹铁道 国服官方公告",
+        "url": "https://www.taptap.cn/moment/868905398936014841?group_id=311675",
+        "sources": [],
+        "note": "更新后开始，开始钟点未明确；开始仅生成全天日期提醒，结束按公告时刻。国服时间按北京时间记录。",
+        "checked_on": "2026-11-30"
+      },
+      {
+        "id": "starrail-47-aha",
+        "name": "「星神★阿哈」角色跃迁",
+        "start": "2026-11-11",
+        "end": "2026-12-22T15:00:00+08:00",
+        "certainty": {
+          "start": "confirmed",
+          "end": "confirmed"
+        },
+        "provider": "星穹铁道 国服官方公告",
+        "url": "https://www.taptap.cn/moment/868905398936014841?group_id=311675",
+        "sources": [],
+        "note": "更新后开始，开始钟点未明确；开始仅生成全天日期提醒，结束按公告时刻。国服时间按北京时间记录。",
+        "checked_on": "2026-11-30"
+      }
+    ],
+    "supplemental_dates": [
+      {
+        "id": "starrail-47-maintenance",
+        "name": "4.7「此刻，将群星付之一笑」更新维护",
+        "start": "2026-11-11T06:00:00+08:00",
+        "end": null,
+        "certainty": {
+          "start": "confirmed"
+        },
+        "provider": "星穹铁道 国服官方公告",
+        "url": "https://www.taptap.cn/moment/868821967740865688?group_id=311675",
+        "sources": [],
+        "note": "仅提醒公告中的维护开始；计划维护结束不作为实际开服时间。",
+        "checked_on": "2026-11-30",
+        "event_type": "version_update"
+      }
+    ]
   },
   "zzz": {
     "label": "GameG · 国服日期",
@@ -1613,7 +1755,109 @@ export const metadata = {
         }
       ]
     },
-    "source_provider": "gameg"
+    "source_provider": "gameg",
+    "supplemental_banners": [
+      {
+        "id": "zzz-34-robin-engine",
+        "name": "「星韵流彩」音擎频段",
+        "start": "2026-12-02",
+        "end": "2027-01-12T14:59:00+08:00",
+        "certainty": {
+          "start": "confirmed",
+          "end": "confirmed"
+        },
+        "provider": "绝区零 国服官方公告",
+        "url": "https://www.taptap.cn/moment/876423693687852343",
+        "sources": [
+          "https://www.taptap.cn/moment/876422676959199405"
+        ],
+        "note": "更新后开始，开始钟点未明确；开始仅生成全天日期提醒，结束按公告时刻。国服时间按北京时间记录。 开始日期由同版本更新通知交叉核对。",
+        "checked_on": "2026-11-30"
+      },
+      {
+        "id": "zzz-34-wanzhou-engine",
+        "name": "「蜃炎梦火」音擎频段",
+        "start": "2026-12-02",
+        "end": "2027-01-12T14:59:00+08:00",
+        "certainty": {
+          "start": "confirmed",
+          "end": "confirmed"
+        },
+        "provider": "绝区零 国服官方公告",
+        "url": "https://www.taptap.cn/moment/876423693687852343",
+        "sources": [
+          "https://www.taptap.cn/moment/876422676959199405"
+        ],
+        "note": "更新后开始，开始钟点未明确；开始仅生成全天日期提醒，结束按公告时刻。国服时间按北京时间记录。 开始日期由同版本更新通知交叉核对。",
+        "checked_on": "2026-11-30"
+      },
+      {
+        "id": "zzz-34-robin",
+        "name": "「璨光清音」知更鸟",
+        "start": "2026-12-02",
+        "end": "2027-01-12T14:59:00+08:00",
+        "certainty": {
+          "start": "confirmed",
+          "end": "confirmed"
+        },
+        "provider": "绝区零 国服官方公告",
+        "url": "https://www.taptap.cn/moment/876423693687852343",
+        "sources": [
+          "https://www.taptap.cn/moment/876422676959199405"
+        ],
+        "note": "更新后开始，开始钟点未明确；开始仅生成全天日期提醒，结束按公告时刻。国服时间按北京时间记录。 开始日期由同版本更新通知交叉核对。",
+        "checked_on": "2026-11-30"
+      },
+      {
+        "id": "zzz-34-wanzhou",
+        "name": "「燃夜为昼」挽昼",
+        "start": "2026-12-02",
+        "end": "2027-01-12T14:59:00+08:00",
+        "certainty": {
+          "start": "confirmed",
+          "end": "confirmed"
+        },
+        "provider": "绝区零 国服官方公告",
+        "url": "https://www.taptap.cn/moment/876423693687852343",
+        "sources": [
+          "https://www.taptap.cn/moment/876422676959199405"
+        ],
+        "note": "更新后开始，开始钟点未明确；开始仅生成全天日期提醒，结束按公告时刻。国服时间按北京时间记录。 开始日期由同版本更新通知交叉核对。",
+        "checked_on": "2026-11-30"
+      }
+    ],
+    "supplemental_dates": [
+      {
+        "id": "zzz-34-preview",
+        "name": "3.4「长日终尽」前瞻特别节目",
+        "start": "2026-11-20T18:30:00+08:00",
+        "end": null,
+        "certainty": {
+          "start": "confirmed"
+        },
+        "provider": "绝区零 官方公告",
+        "url": "https://www.taptap.cn/moment/871338366728146152",
+        "sources": [],
+        "note": "历史前瞻场次，已结束；不代表下一场前瞻。国服官方账号公布的时间按北京时间记录。",
+        "checked_on": "2026-11-30",
+        "event_type": "livestream"
+      },
+      {
+        "id": "zzz-34-maintenance",
+        "name": "3.4「长日终尽」更新维护",
+        "start": "2026-12-02T06:00:00+08:00",
+        "end": null,
+        "certainty": {
+          "start": "confirmed"
+        },
+        "provider": "绝区零 国服官方公告",
+        "url": "https://www.taptap.cn/moment/876422676959199405",
+        "sources": [],
+        "note": "仅提醒公告中的维护开始；计划维护结束不作为实际开服时间。",
+        "checked_on": "2026-11-30",
+        "event_type": "version_update"
+      }
+    ]
   },
   "arknights": {
     "label": "GameG · 国服日期",
@@ -2016,7 +2260,41 @@ export const metadata = {
         }
       ]
     },
-    "source_provider": "gameg"
+    "source_provider": "gameg",
+    "supplemental_banners": [
+      {
+        "id": "arknights-fantasy-20261202",
+        "name": "「惊奇幻想夜」限时寻访（莫菲丝）",
+        "start": "2026-12-02T12:00:00+08:00",
+        "end": "2026-12-16T03:59:00+08:00",
+        "certainty": {
+          "start": "confirmed",
+          "end": "confirmed"
+        },
+        "provider": "明日方舟 官方公告",
+        "url": "https://ak.hypergryph.com/news/4913",
+        "sources": [],
+        "note": "起止按国服官方公告记录为北京时间；不由卡池周期推算。 公告提示开放时间可能调整，请以后续公告为准。",
+        "checked_on": "2026-11-30"
+      }
+    ],
+    "supplemental_dates": [
+      {
+        "id": "arknights-20261202-maintenance",
+        "name": "12月02日版本更新停机维护",
+        "start": "2026-12-02T06:00:00+08:00",
+        "end": null,
+        "certainty": {
+          "start": "confirmed"
+        },
+        "provider": "明日方舟 官方公告",
+        "url": "https://ak.hypergryph.com/news/6239",
+        "sources": [],
+        "note": "仅提醒公告中的维护开始；计划维护结束不作为实际开服时间。",
+        "checked_on": "2026-11-30",
+        "event_type": "version_update"
+      }
+    ]
   },
   "wuwa": {
     "label": "GameG · 国服日期",
@@ -2267,7 +2545,109 @@ export const metadata = {
         }
       ]
     },
-    "source_provider": "gameg"
+    "source_provider": "gameg",
+    "supplemental_banners": [
+      {
+        "id": "wuwa-38-phase2-weapons",
+        "name": "3.8 第二期武器 · 天之苍苍、栖霞饮露、灼霜",
+        "start": "2026-12-03T10:00:00+08:00",
+        "end": "2026-12-21T11:59:00+08:00",
+        "certainty": {
+          "start": "confirmed",
+          "end": "confirmed"
+        },
+        "provider": "鸣潮 官方版本资讯",
+        "url": "https://mc.kurogames.com/main/news/detail/5748",
+        "sources": [
+          "https://media-cdn-mingchao.kurogame.com/akiwebsite/website2.0/images/1794153600000/nsdxxhthbksko6wzfo-1794208731477.png"
+        ],
+        "note": "起止按国服官方公告记录为北京时间；不由卡池周期推算。 已目读官网3.8版本资讯原图，原图标注服务器时间。",
+        "checked_on": "2026-11-30"
+      },
+      {
+        "id": "wuwa-38-phase2-characters",
+        "name": "3.8 第二期 · 秧秧·玄翎、穗穗、绯雪",
+        "start": "2026-12-03T10:00:00+08:00",
+        "end": "2026-12-21T11:59:00+08:00",
+        "certainty": {
+          "start": "confirmed",
+          "end": "confirmed"
+        },
+        "provider": "鸣潮 官方版本资讯",
+        "url": "https://mc.kurogames.com/main/news/detail/5748",
+        "sources": [
+          "https://media-cdn-mingchao.kurogame.com/akiwebsite/website2.0/images/1794153600000/nsdxxhthbksko6wzfo-1794208731477.png"
+        ],
+        "note": "起止按国服官方公告记录为北京时间；不由卡池周期推算。 已目读官网3.8版本资讯原图，原图标注服务器时间。",
+        "checked_on": "2026-11-30"
+      },
+      {
+        "id": "wuwa-38-phase1-weapons",
+        "name": "3.8 第一期武器 · 安魂、昭日译注、裁竹",
+        "start": "2026-11-12",
+        "end": "2026-12-03T09:59:00+08:00",
+        "certainty": {
+          "start": "confirmed",
+          "end": "confirmed"
+        },
+        "provider": "鸣潮 官方版本资讯",
+        "url": "https://mc.kurogames.com/main/news/detail/5748",
+        "sources": [
+          "https://media-cdn-mingchao.kurogame.com/akiwebsite/website2.0/images/1794153600000/nsdxxhthbksko6wzfo-1794208731477.png"
+        ],
+        "note": "更新后开始，开始钟点未明确；开始仅生成全天日期提醒，结束按公告时刻。国服时间按北京时间记录。 已目读官网3.8版本资讯原图，原图标注服务器时间。",
+        "checked_on": "2026-11-30"
+      },
+      {
+        "id": "wuwa-38-phase1-characters",
+        "name": "3.8 第一期 · 莉莉、西格莉卡、仇远",
+        "start": "2026-11-12",
+        "end": "2026-12-03T09:59:00+08:00",
+        "certainty": {
+          "start": "confirmed",
+          "end": "confirmed"
+        },
+        "provider": "鸣潮 官方版本资讯",
+        "url": "https://mc.kurogames.com/main/news/detail/5748",
+        "sources": [
+          "https://media-cdn-mingchao.kurogame.com/akiwebsite/website2.0/images/1794153600000/nsdxxhthbksko6wzfo-1794208731477.png"
+        ],
+        "note": "更新后开始，开始钟点未明确；开始仅生成全天日期提醒，结束按公告时刻。国服时间按北京时间记录。 已目读官网3.8版本资讯原图，原图标注服务器时间。",
+        "checked_on": "2026-11-30"
+      }
+    ],
+    "supplemental_dates": [
+      {
+        "id": "wuwa-38-preview",
+        "name": "3.8版本前瞻通讯",
+        "start": "2026-11-06T19:00:00+08:00",
+        "end": null,
+        "certainty": {
+          "start": "confirmed"
+        },
+        "provider": "鸣潮 官方公告",
+        "url": "https://www.taptap.cn/moment/864937105405511398?group_id=330015",
+        "sources": [],
+        "note": "历史前瞻场次，已结束；不代表下一场前瞻。国服官方账号公布的时间按北京时间记录。",
+        "checked_on": "2026-11-30",
+        "event_type": "livestream"
+      },
+      {
+        "id": "wuwa-38-maintenance",
+        "name": "3.8「旧梦凋零的百合」更新维护",
+        "start": "2026-11-12T04:00:00+08:00",
+        "end": null,
+        "certainty": {
+          "start": "confirmed"
+        },
+        "provider": "鸣潮 官方公告",
+        "url": "https://mc.kurogames.com/main/news/detail/5723",
+        "sources": [],
+        "note": "仅提醒公告中的维护开始；计划维护结束不作为实际开服时间。",
+        "checked_on": "2026-11-30",
+        "event_type": "version_update"
+      }
+    ]
   },
   "honkai3": {
     "label": "0/3 类已核实",
@@ -2555,7 +2935,108 @@ export const metadata = {
         }
       ]
     },
-    "source_provider": "gameg"
+    "source_provider": "gameg",
+    "supplemental_banners": [
+      {
+        "id": "endfield-sweet-trade-20261125",
+        "name": "「恣游申领」武器申领（甜美交易）",
+        "start": "2026-11-25",
+        "end": null,
+        "certainty": {
+          "start": "confirmed"
+        },
+        "provider": "终末地 国服官网",
+        "url": "https://endfield.hypergryph.com/news/6083",
+        "sources": [
+          "https://endfield.hypergryph.com/news/9324"
+        ],
+        "note": "更新后开始，开始钟点未明确，仅生成日期提醒。结束规则为三次特许寻访后，公告未给具体结束日期，不推算。",
+        "checked_on": "2026-11-30"
+      },
+      {
+        "id": "endfield-delivery-20261125",
+        "name": "「飘行申领」重构申领（使命必达）",
+        "start": "2026-11-25",
+        "end": "2026-12-16T11:59:00+08:00",
+        "certainty": {
+          "start": "confirmed",
+          "end": "confirmed"
+        },
+        "provider": "终末地 国服官网",
+        "url": "https://endfield.hypergryph.com/news/7201",
+        "sources": [
+          "https://endfield.hypergryph.com/news/9324"
+        ],
+        "note": "更新后开始，开始钟点未明确；开始仅生成全天日期提醒，结束按公告时刻。国服时间按北京时间记录。",
+        "checked_on": "2026-11-30"
+      },
+      {
+        "id": "endfield-gilberta-20261125",
+        "name": "「致每一个飘游之愿」重构寻访（洁尔佩塔）",
+        "start": "2026-11-25",
+        "end": "2026-12-16T11:59:00+08:00",
+        "certainty": {
+          "start": "confirmed",
+          "end": "confirmed"
+        },
+        "provider": "终末地 国服官网",
+        "url": "https://endfield.hypergryph.com/news/7201",
+        "sources": [
+          "https://endfield.hypergryph.com/news/9324"
+        ],
+        "note": "更新后开始，开始钟点未明确；开始仅生成全天日期提醒，结束按公告时刻。国服时间按北京时间记录。",
+        "checked_on": "2026-11-30"
+      },
+      {
+        "id": "endfield-xiaoke-20261125",
+        "name": "「锻砧、行囊与蜜糖」特许寻访（小刻）",
+        "start": "2026-11-25",
+        "end": "2026-12-23T11:59:00+08:00",
+        "certainty": {
+          "start": "confirmed",
+          "end": "confirmed"
+        },
+        "provider": "终末地 国服官网",
+        "url": "https://endfield.hypergryph.com/news/8535",
+        "sources": [
+          "https://endfield.hypergryph.com/news/9324"
+        ],
+        "note": "更新后开始，开始钟点未明确；开始仅生成全天日期提醒，结束按公告时刻。国服时间按北京时间记录。",
+        "checked_on": "2026-11-30"
+      }
+    ],
+    "supplemental_dates": [
+      {
+        "id": "endfield-20261121-preview",
+        "name": "「全新版本&2.0揭幕前瞻」特别节目",
+        "start": "2026-11-21T19:30:00+08:00",
+        "end": null,
+        "certainty": {
+          "start": "confirmed"
+        },
+        "provider": "明日方舟：终末地 官方公告",
+        "url": "https://www.taptap.cn/moment/872087635714115178",
+        "sources": [],
+        "note": "历史前瞻场次，已结束；不代表下一场前瞻。国服官方账号公布的时间按北京时间记录。",
+        "checked_on": "2026-11-30",
+        "event_type": "livestream"
+      },
+      {
+        "id": "endfield-20261125-maintenance",
+        "name": "「穿越甚大蘑境与你相逢」更新维护",
+        "start": "2026-11-25T06:00:00+08:00",
+        "end": null,
+        "certainty": {
+          "start": "confirmed"
+        },
+        "provider": "终末地 国服官网",
+        "url": "https://endfield.hypergryph.com/news/9324",
+        "sources": [],
+        "note": "仅提醒公告中的维护开始；计划维护结束不作为实际开服时间。",
+        "checked_on": "2026-11-30",
+        "event_type": "version_update"
+      }
+    ]
   },
   "pgr": {
     "label": "2/3 类已核实",
@@ -3109,6 +3590,23 @@ export const metadata = {
           "https://www.taptap.cn/moment/873989096031126872?group_id=2657"
         ],
         "checked_on": "2026-11-30"
+      }
+    ],
+    "supplemental_dates": [
+      {
+        "id": "azurlane-20261124-maintenance",
+        "name": "「真理学院的转校生」更新维护",
+        "start": "2026-11-24T10:00:00+08:00",
+        "end": null,
+        "certainty": {
+          "start": "confirmed"
+        },
+        "provider": "碧蓝航线 官方公告",
+        "url": "https://www.taptap.cn/moment/873989096031126872?group_id=2657",
+        "sources": [],
+        "note": "仅提醒公告中的维护开始；计划维护结束不作为实际开服时间。",
+        "checked_on": "2026-11-30",
+        "event_type": "version_update"
       }
     ]
   },
@@ -3674,7 +4172,86 @@ export const metadata = {
         }
       ]
     },
-    "source_provider": "gameg"
+    "source_provider": "gameg",
+    "supplemental_banners": [
+      {
+        "id": "nte-20261126-pursuit",
+        "name": "「追猎特刊」弧盘研募·众人追寻之物",
+        "start": "2026-11-26",
+        "end": "2026-12-17T05:59:00+08:00",
+        "certainty": {
+          "start": "confirmed",
+          "end": "confirmed"
+        },
+        "provider": "异环 国服官方公告",
+        "url": "https://www.taptap.cn/moment/874623904767804832",
+        "sources": [],
+        "note": "更新后开始，开始钟点未明确；开始仅生成全天日期提醒，结束按公告时刻。国服时间按北京时间记录。",
+        "checked_on": "2026-11-30"
+      },
+      {
+        "id": "nte-20261126-virtual-line",
+        "name": "「密钥特刊」弧盘研募·虚线彼方",
+        "start": "2026-11-26",
+        "end": "2026-12-17T05:59:00+08:00",
+        "certainty": {
+          "start": "confirmed",
+          "end": "confirmed"
+        },
+        "provider": "异环 国服官方公告",
+        "url": "https://www.taptap.cn/moment/874623904767804832",
+        "sources": [],
+        "note": "更新后开始，开始钟点未明确；开始仅生成全天日期提醒，结束按公告时刻。国服时间按北京时间记录。",
+        "checked_on": "2026-11-30"
+      },
+      {
+        "id": "nte-20261126-chaos",
+        "name": "「无归路」限定棋盘·卡厄斯返场",
+        "start": "2026-11-26",
+        "end": "2026-12-17T05:59:00+08:00",
+        "certainty": {
+          "start": "confirmed",
+          "end": "confirmed"
+        },
+        "provider": "异环 国服官方公告",
+        "url": "https://www.taptap.cn/moment/874623904767804832",
+        "sources": [],
+        "note": "更新后开始，开始钟点未明确；开始仅生成全天日期提醒，结束按公告时刻。国服时间按北京时间记录。",
+        "checked_on": "2026-11-30"
+      },
+      {
+        "id": "nte-20261126-exe",
+        "name": "「离线的算式」限定棋盘·Exe",
+        "start": "2026-11-26",
+        "end": "2026-12-17T05:59:00+08:00",
+        "certainty": {
+          "start": "confirmed",
+          "end": "confirmed"
+        },
+        "provider": "异环 国服官方公告",
+        "url": "https://www.taptap.cn/moment/874623904767804832",
+        "sources": [],
+        "note": "更新后开始，开始钟点未明确；开始仅生成全天日期提醒，结束按公告时刻。国服时间按北京时间记录。",
+        "checked_on": "2026-11-30"
+      }
+    ],
+    "supplemental_dates": [
+      {
+        "id": "nte-20261126-maintenance",
+        "name": "11月26日停服维护",
+        "start": "2026-11-26T06:00:00+08:00",
+        "end": null,
+        "certainty": {
+          "start": "confirmed"
+        },
+        "provider": "异环 国服官方公告",
+        "url": "https://www.taptap.cn/moment/874623904767804832",
+        "sources": [],
+        "note": "仅提醒公告中的维护开始；计划维护结束不作为实际开服时间。",
+        "checked_on": "2026-11-30",
+        "event_type": "version_update"
+      }
+    ]
   },
   "deepspace": {
     "label": "GameG · 国服日期",
@@ -3834,6 +4411,21 @@ export const metadata = {
     "source_provider": "gameg",
     "supplemental_banners": [
       {
+        "id": "deepspace-cats-rerun-20261125",
+        "name": "「遵命，饲养官」五星思念复刻",
+        "start": "2026-11-25T05:00:00+08:00",
+        "end": "2026-12-03T04:59:00+08:00",
+        "certainty": {
+          "start": "confirmed",
+          "end": "confirmed"
+        },
+        "provider": "恋与深空 官方微博",
+        "url": "https://sina.cn/news/detail/5368370805342605.html",
+        "sources": [],
+        "note": "起止按国服官方公告记录为北京时间；不由卡池周期推算。 思念：沈星回·茸毛攻势、黎深·耳尖沉溺、祁煜·摇尾时刻、秦彻·猫德守则。",
+        "checked_on": "2026-11-30"
+      },
+      {
         "id": "deepspace-dream-restart-20261106",
         "name": "待异梦重启",
         "start": "2026-11-06",
@@ -3849,6 +4441,23 @@ export const metadata = {
         ],
         "note": "历史排期：11月6日更新后开启，11月24日4:59结束，现已结束。开始钟点未公布，仅按日期生成开始提醒；时间按国服北京时间记录。",
         "checked_on": "2026-11-30"
+      }
+    ],
+    "supplemental_dates": [
+      {
+        "id": "deepspace-20261106-update",
+        "name": "「待异梦重启」版本更新",
+        "start": "2026-11-06",
+        "end": null,
+        "certainty": {
+          "start": "confirmed"
+        },
+        "provider": "恋与深空 官方公告",
+        "url": "https://deepspace.papegames.com/news/88",
+        "sources": [],
+        "note": "历史排期：官网确认11月6日上线，未给钟点，仅记录日期。",
+        "checked_on": "2026-11-30",
+        "event_type": "version_update"
       }
     ]
   },
@@ -4464,7 +5073,58 @@ export const metadata = {
         }
       ]
     },
-    "source_provider": "gameg"
+    "source_provider": "gameg",
+    "supplemental_banners": [
+      {
+        "id": "lightnight-visitor-20261206",
+        "name": "「异日来客」限定收信（查理苏・天生王牌）",
+        "start": "2026-12-06T05:00:00+08:00",
+        "end": "2026-12-14T04:59:00+08:00",
+        "certainty": {
+          "start": "confirmed",
+          "end": "confirmed"
+        },
+        "provider": "光与夜之恋 官方版主公告",
+        "url": "https://www.taptap.cn/moment/875521864078724708",
+        "sources": [],
+        "note": "起止按国服官方公告记录为北京时间；不由卡池周期推算。",
+        "checked_on": "2026-11-30"
+      },
+      {
+        "id": "lightnight-desire-20261128",
+        "name": "「欲望街车」限定收信（陆沉・末路罗曼）",
+        "start": "2026-11-28T05:00:00+08:00",
+        "end": "2026-12-06T04:59:00+08:00",
+        "certainty": {
+          "start": "confirmed",
+          "end": "confirmed"
+        },
+        "provider": "光与夜之恋 官方版主公告",
+        "url": "https://www.taptap.cn/moment/875521864078724708",
+        "sources": [
+          "https://www.sina.cn/news/detail/5369111929688847.html"
+        ],
+        "note": "起止按国服官方公告记录为北京时间；不由卡池周期推算。",
+        "checked_on": "2026-11-30"
+      }
+    ],
+    "supplemental_dates": [
+      {
+        "id": "lightnight-20261127-update",
+        "name": "11月27日不停服更新",
+        "start": "2026-11-27",
+        "end": null,
+        "certainty": {
+          "start": "confirmed"
+        },
+        "provider": "光与夜之恋 官方版主公告",
+        "url": "https://www.taptap.cn/moment/875521864078724708",
+        "sources": [],
+        "note": "官方公告确认11月27日已完成不停服更新，未给钟点，仅记录日期。",
+        "checked_on": "2026-11-30",
+        "event_type": "version_update"
+      }
+    ]
   },
   "beyondworld": {
     "label": "1/3 类已核实",
@@ -7086,7 +7746,24 @@ export const metadata = {
       }
     },
     "event_count": 7,
-    "label": "GameG · 国服日期"
+    "label": "GameG · 国服日期",
+    "supplemental_dates": [
+      {
+        "id": "hokworld-s2-maintenance",
+        "name": "S2「剑心不灭」更新维护",
+        "start": "2026-12-03T00:10:00+08:00",
+        "end": null,
+        "certainty": {
+          "start": "confirmed"
+        },
+        "provider": "王者荣耀世界 国服官方公告",
+        "url": "https://www.taptap.cn/moment/874955805563028566?group_id=917996",
+        "sources": [],
+        "note": "仅提醒公告中的维护开始；计划维护结束不作为实际开服时间。 这是正式服S2，未套用11月10日体验服排期。",
+        "checked_on": "2026-11-30",
+        "event_type": "version_update"
+      }
+    ]
   },
   "rocoworld": {
     "source_provider": "gameg",
@@ -7371,7 +8048,24 @@ export const metadata = {
       }
     },
     "event_count": 4,
-    "label": "GameG · 国服日期"
+    "label": "GameG · 国服日期",
+    "supplemental_dates": [
+      {
+        "id": "rocoworld-20261126-update",
+        "name": "11月26日不停机更新",
+        "start": "2026-11-26",
+        "end": null,
+        "certainty": {
+          "start": "confirmed"
+        },
+        "provider": "洛克王国世界 官方公告",
+        "url": "https://www.taptap.cn/moment/874749131115990939?group_id=228326",
+        "sources": [],
+        "note": "原文为11月26日上午6点左右；分钟不确定，仅生成日期提醒，不把约6点写成精确时刻。",
+        "checked_on": "2026-11-30",
+        "event_type": "version_update"
+      }
+    ]
   },
   "duetnightabyss-cn": {
     "source_provider": "gameg",
@@ -7624,7 +8318,24 @@ export const metadata = {
       }
     },
     "event_count": 4,
-    "label": "GameG · 国服日期"
+    "label": "GameG · 国服日期",
+    "supplemental_dates": [
+      {
+        "id": "dna-20261201-maintenance",
+        "name": "「汽笛为谁而鸣」更新维护",
+        "start": "2026-12-01T08:00:00+08:00",
+        "end": null,
+        "certainty": {
+          "start": "confirmed"
+        },
+        "provider": "二重螺旋 国服官方公告",
+        "url": "https://www.taptap.cn/moment/875384135395312699",
+        "sources": [],
+        "note": "仅提醒公告中的维护开始；计划维护结束不作为实际开服时间。",
+        "checked_on": "2026-11-30",
+        "event_type": "version_update"
+      }
+    ]
   },
   "miraclenikki": {
     "source_provider": "gameg",
@@ -7884,6 +8595,55 @@ export const metadata = {
       }
     },
     "event_count": 3,
-    "label": "GameG · 国服日期"
+    "label": "GameG · 国服日期",
+    "supplemental_banners": [
+      {
+        "id": "nikki-concerto-20261206",
+        "name": "「梦之协奏曲」小屋限时抽奖阁复刻",
+        "start": "2026-12-06T05:00:00+08:00",
+        "end": "2026-12-12T23:59:00+08:00",
+        "certainty": {
+          "start": "confirmed",
+          "end": "confirmed"
+        },
+        "provider": "奇迹暖暖 官方版主公告",
+        "url": "https://www.taptap.cn/moment/874774001958781549?group_id=1533",
+        "sources": [],
+        "note": "起止按国服官方公告记录为北京时间；不由卡池周期推算。",
+        "checked_on": "2026-11-30"
+      },
+      {
+        "id": "nikki-aurora-20261127",
+        "name": "「极光暖宿」小屋限时抽奖阁",
+        "start": "2026-11-27T05:00:00+08:00",
+        "end": "2026-12-03T23:59:00+08:00",
+        "certainty": {
+          "start": "confirmed",
+          "end": "confirmed"
+        },
+        "provider": "奇迹暖暖 官方版主公告",
+        "url": "https://www.taptap.cn/moment/874774001958781549?group_id=1533",
+        "sources": [],
+        "note": "起止按国服官方公告记录为北京时间；不由卡池周期推算。",
+        "checked_on": "2026-11-30"
+      }
+    ],
+    "supplemental_dates": [
+      {
+        "id": "nikki-135-maintenance",
+        "name": "13.5.0版本更新维护",
+        "start": "2026-11-11T00:00:00+08:00",
+        "end": null,
+        "certainty": {
+          "start": "confirmed"
+        },
+        "provider": "奇迹暖暖 官方版主公告",
+        "url": "https://www.taptap.cn/moment/869324283241826911?group_id=1533",
+        "sources": [],
+        "note": "仅提醒公告中的维护开始；计划维护结束不作为实际开服时间。",
+        "checked_on": "2026-11-30",
+        "event_type": "version_update"
+      }
+    ]
   }
 };

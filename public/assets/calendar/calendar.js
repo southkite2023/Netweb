@@ -13,6 +13,7 @@ const rosterNotes={
 };
 function poolVariants(e){
  if(e.category!=='game'||e.event_type!=='banner')return [e];
+ if(e.weapon===true)return [e];
  const raw=e.title.replace(/ · 结束提醒$/,'');
  const pair=raw.match(/ \+ 「(?:溯回忆象|流光定影)·([^」]+)」光锥/);
  let weapon=pair?[pair[1]]:null;

@@ -1,4 +1,5 @@
 // Per-type review results. A failed search is never an official non-announcement.
+import { supplementalRecords } from './presentation.js';
 export const dateReviews = {
   "genshin": {
     "livestream": {
@@ -1366,6 +1367,8 @@ export const dateReviews = {
   }
 };
 export function dateReview(id, type, meta = {}) {
+ const supplements = supplementalRecords(meta, type);
+ if(supplements.length) return {status:'recorded',label:'已收录官方补充日期',reason:'已逐项核对下方官方补充记录。日期可能包含历史排期；仅有日期的记录不补写钟点，维护开始不代表开服。其他来源记录仍按各自确认程度展示。',sources:[...new Set(supplements.flatMap(row=>[row.url,...(row.sources||[])]).filter(Boolean))],checked_on:supplements.map(row=>row.checked_on).filter(Boolean).sort().at(-1)||'未标注'};
  const saved = meta.source_reviews?.[type] || dateReviews[id]?.[type];
  if(meta.coverage_types?.[type] === 'verified' && saved?.status !== 'recorded' && meta.date_summary?.[type]) return {status:'recorded',label:'已收录日期',reason:'已有来源和日期记录；见下方日期。',sources:[meta.date_summary[type].url].filter(Boolean),checked_on:meta.checked_at||'未标注'};
  return saved || {status:'not_checked',label:'尚未核查',reason:'本站还没有保存这一类日期的核查记录。',official_status:'尚未查明官方是否已公布',sources:[],checked_on:'未标注'};

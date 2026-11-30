@@ -20,9 +20,9 @@ function bjtNow() {
 const now = bjtNow()
 const form = ref({ remoteCallsign:'', date:now.date, time:now.time, frequencyMHz:'', mode:'SSB', rstSent:'59', rstReceived:'59', powerSentW:'', powerReceivedW:'', qth:'', rig:'', antenna:'', notes:'', qslRequested:false, qslSent:false, qslReceived:false })
 const copy = computed(() => ({
-  zh:{kicker:'// QSO LOG ENTRY',title:editing.value?'编辑通联记录':'记录一次通联',intro:'时间按 BJT（UTC+8）记录。字段结构对应你的纸质/表格日志，并为后续 ADIF 导入导出预留结构。',basic:'基本信息',signal:'信号与功率',station:'电台信息',card:'QSL 状态',call:'对方呼号',date:'日期',time:'时间（BJT）',freq:'频率（MHz）',mode:'模式',custom:'自定义模式',rstS:'RST 己方',rstR:'RST 对方',powerS:'功率 己方（W）',powerR:'功率 对方（W）',qth:'电台 QTH',rig:'设备',antenna:'天线',notes:'摘要',requested:'需要 QSL',sent:'已发 QSL',received:'已收 QSL',save:'保存通联记录',cancel:'返回日志'},
-  en:{kicker:'// QSO LOG ENTRY',title:editing.value?'Edit QSO':'Log a QSO',intro:'Time is stored in BJT (UTC+8). The structure mirrors the paper/table log and keeps room for future ADIF import/export.',basic:'BASIC',signal:'SIGNAL & POWER',station:'STATION',card:'QSL STATUS',call:'Remote callsign',date:'Date',time:'Time (BJT)',freq:'Frequency (MHz)',mode:'Mode',custom:'Custom mode',rstS:'RST sent',rstR:'RST received',powerS:'My power (W)',powerR:'Their power (W)',qth:'Station QTH',rig:'Rig',antenna:'Antenna',notes:'Notes',requested:'QSL requested',sent:'QSL sent',received:'QSL received',save:'SAVE QSO',cancel:'BACK TO LOG'},
-  ja:{kicker:'// QSO LOG ENTRY',title:editing.value?'QSOを編集':'QSOを記録',intro:'時刻はBJT（UTC+8）で記録します。紙・表計算ログの構造を保ち、将来のADIF入出力にも対応しやすい設計です。',basic:'基本情報',signal:'信号・出力',station:'無線局情報',card:'QSL状態',call:'相手コールサイン',date:'日付',time:'時刻（BJT）',freq:'周波数（MHz）',mode:'モード',custom:'カスタムモード',rstS:'RST 送信',rstR:'RST 受信',powerS:'自局出力（W）',powerR:'相手出力（W）',qth:'局QTH',rig:'無線機',antenna:'アンテナ',notes:'摘要',requested:'QSL必要',sent:'QSL送信済み',received:'QSL受信済み',save:'QSOを保存',cancel:'ログへ戻る'}
+  zh:{kicker:'// QSO LOG ENTRY',title:editing.value?'编辑通联记录':'记录一次通联',intro:'时间按 BJT（UTC+8）记录。可在日志页导入或导出 ADIF 文件，文件时间自动转换为 UTC。',basic:'基本信息',signal:'信号与功率',station:'电台信息',card:'QSL 状态',call:'对方呼号',date:'日期',time:'时间（BJT）',freq:'频率（MHz）',mode:'模式',custom:'自定义模式',rstS:'RST 己方',rstR:'RST 对方',powerS:'功率 己方（W）',powerR:'功率 对方（W）',qth:'电台 QTH',rig:'设备',antenna:'天线',notes:'摘要',requested:'需要 QSL',sent:'已发 QSL',received:'已收 QSL',save:'保存通联记录',cancel:'返回日志'},
+  en:{kicker:'// QSO LOG ENTRY',title:editing.value?'Edit QSO':'Log a QSO',intro:'Time is stored in BJT (UTC+8). Import or export ADIF from the log page; file times are automatically converted to UTC.',basic:'BASIC',signal:'SIGNAL & POWER',station:'STATION',card:'QSL STATUS',call:'Remote callsign',date:'Date',time:'Time (BJT)',freq:'Frequency (MHz)',mode:'Mode',custom:'Custom mode',rstS:'RST sent',rstR:'RST received',powerS:'My power (W)',powerR:'Their power (W)',qth:'Station QTH',rig:'Rig',antenna:'Antenna',notes:'Notes',requested:'QSL requested',sent:'QSL sent',received:'QSL received',save:'SAVE QSO',cancel:'BACK TO LOG'},
+  ja:{kicker:'// QSO LOG ENTRY',title:editing.value?'QSOを編集':'QSOを記録',intro:'時刻はBJT（UTC+8）で記録します。ログ画面でADIFを入出力できます。ファイルの時刻はUTCに自動変換します。',basic:'基本情報',signal:'信号・出力',station:'無線局情報',card:'QSL状態',call:'相手コールサイン',date:'日付',time:'時刻（BJT）',freq:'周波数（MHz）',mode:'モード',custom:'カスタムモード',rstS:'RST 送信',rstR:'RST 受信',powerS:'自局出力（W）',powerR:'相手出力（W）',qth:'局QTH',rig:'無線機',antenna:'アンテナ',notes:'摘要',requested:'QSL必要',sent:'QSL送信済み',received:'QSL受信済み',save:'QSOを保存',cancel:'ログへ戻る'}
 }[locale.value]))
 
 async function load() {
@@ -36,7 +36,7 @@ async function load() {
     }
     const { log } = await api.radioLog(route.params.id)
     const modeKnown = modes.includes(log.mode)
-    form.value = { ...log, time: log.time.slice(0,5), mode: modeKnown ? log.mode : 'OTHER', frequencyMHz:String(log.frequencyMHz), powerSentW:log.powerSentW ?? '', powerReceivedW:log.powerReceivedW ?? '' }
+    form.value = { ...log, time: log.time, mode: modeKnown ? log.mode : 'OTHER', frequencyMHz:String(log.frequencyMHz), powerSentW:log.powerSentW ?? '', powerReceivedW:log.powerReceivedW ?? '' }
     if (!modeKnown) customMode.value = log.mode
   } catch(e){ error.value=e.message }
 }
@@ -60,7 +60,7 @@ onMounted(load)
 <section class="radio-fieldset qso-basic"><h2>{{copy.basic}}</h2><div class="radio-form-grid">
 <label><span>{{copy.call}}</span><input v-model.trim="form.remoteCallsign" maxlength="20" required placeholder="JA1XXX" @input="form.remoteCallsign=form.remoteCallsign.toUpperCase()"></label>
 <label><span>{{copy.date}}</span><input v-model="form.date" type="date" required></label>
-<label><span>{{copy.time}}</span><input v-model="form.time" type="time" required></label>
+<label><span>{{copy.time}}</span><input v-model="form.time" type="time" step="1" required></label>
 <label><span>{{copy.freq}}</span><input v-model="form.frequencyMHz" type="number" min="0.000001" step="0.000001" required placeholder="14.270"></label>
 <label><span>{{copy.mode}}</span><select v-model="form.mode"><option v-for="mode in modes" :key="mode" :value="mode">{{mode}}</option><option value="OTHER">OTHER</option></select></label>
 <label v-if="form.mode==='OTHER'"><span>{{copy.custom}}</span><input v-model.trim="customMode" maxlength="20" required placeholder="FREEDV"></label>

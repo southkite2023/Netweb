@@ -9,9 +9,9 @@ export const projects = [
       ja: 'Astracct',
     },
     summary: {
-      zh: '所有余额，一眼看清。集中查看 API 与云账户余额，Android、Windows、macOS 测试版开放下载，iOS 提供网页应用。',
-      en: 'Every balance. One clear view. A dashboard for API and cloud balances, available as Android, Windows and macOS test releases, with an iOS web app.',
-      ja: 'すべての残高をひと目で。APIとクラウドの残高をまとめるAndroid・Windows・macOSのテスト版とiOS Webアプリを公開中。',
+      zh: '所有余额，一眼看清。集中查看 API 与云账户余额，Android、Windows、macOS、Linux 测试版开放下载，iOS 提供网页应用。',
+      en: 'Every balance. One clear view. A dashboard for API and cloud balances, available as Android, Windows, macOS and Linux test releases, with an iOS web app.',
+      ja: 'すべての残高をひと目で。APIとクラウドの残高をまとめるAndroid・Windows・macOS・Linuxのテスト版とiOS Webアプリを公開中。',
     },
     description: {
       zh: 'Astracct 将分散在不同服务中的余额与用量集中展示，支持按 AI 订阅、云服务器和节点订阅分类管理账户。项目采用 MIT 许可；当前 Android 版本为公开测试版，服务商支持范围与配置说明请参阅 GitHub 仓库。',
@@ -59,9 +59,9 @@ export const projects = [
       ja: 'Yuashie Radio',
     },
     summary: {
-      zh: '业余无线电通联日志与电子 QSL 平台。后期该界面将完全重设，UI大概，敬请期待。',
-      en: 'Amateur radio logbook and electronic QSL platform.',
-      ja: 'アマチュア無線のQSOログ・電子QSLプラットフォーム。',
+      zh: '业余无线电通联日志与电子 QSL 平台，支持 ADIF 日志导入导出。',
+      en: 'Amateur radio logbook and electronic QSL platform with ADIF import and export.',
+      ja: 'ADIF入出力に対応するアマチュア無線のQSOログ・電子QSLプラットフォーム。',
     },
     description: {
       zh: '绑定自己的呼号与 A / B / C 操作技术能力类别，建立 📻 无线电身份，保存完整 QSO 通联记录，上传自己的 QSL 设计，并与本站其他无线电爱好者交换电子 QSL 卡片。',
@@ -70,7 +70,7 @@ export const projects = [
     },
     status: { zh: 'Beta 上线', en: 'Beta live', ja: 'Beta公開中' },
     type: { zh: '业余无线电 / Web 应用', en: 'Amateur Radio / Web App', ja: 'アマチュア無線 / Webアプリ' },
-    version: '0.3.0',
+    version: '0.4.0',
     year: '2026',
     image: new URL('../assets/projects/project-003-night.webp', import.meta.url).href,
     imageLight: new URL('../assets/projects/project-003-day.webp', import.meta.url).href,
@@ -107,14 +107,14 @@ export const projects = [
         "ja": "雀鏡 QueLens"
     },
     "summary": {
-        "zh": "面向微信小程序的成都血战到底牌型学习工具。",
-        "en": "A Chengdu Blood Battle mahjong hand-learning tool for WeChat Mini Programs.",
-        "ja": "WeChatミニプログラム向けの成都麻雀「血戦到底」の牌形学習ツール。"
+        "zh": "面向微信小程序的成都血战到底与泸州鬼麻将牌型学习工具。",
+        "en": "A hand-learning tool for Chengdu Blood Battle and Luzhou ghost mahjong on WeChat Mini Programs.",
+        "ja": "成都「血戦到底」と瀘州鬼麻雀の牌形を学ぶWeChatミニプログラム。"
     },
     "description": {
-        "zh": "项目正在搭建，尚未发布。本站先介绍项目方向，后续功能与发布进度以仓库为准。",
-        "en": "The project foundation is being built and has not been released. This page introduces its direction; follow the repository for features and release progress.",
-        "ja": "基盤を構築中で、まだ公開されていません。ここでは企画の方向性を紹介します。機能と公開状況はリポジトリをご覧ください。"
+        "zh": "开发版已支持手动录牌、成都算番与泸州鬼牌替代说明，完成开发工具模拟器验证。尚未正式发布；真机验收及小程序审核仍待完成。",
+        "en": "The development build supports manual tile entry, Chengdu scoring and Luzhou ghost-tile explanations, verified in the developer-tools simulator. Physical-device acceptance and Mini Program review remain before release.",
+        "ja": "開発版は手入力、成都の得点計算、瀘州の鬼牌置換説明に対応し、開発ツールで検証済みです。正式公開前の実機確認とミニプログラム審査は未完了です。"
     },
     "status": {
         "zh": "开发中 · 尚未发布",
@@ -156,9 +156,9 @@ export const projects = [
         "ja": "Yuashie Coreを起点とするMinecraft Java版Fabric MOD集。"
     },
     "description": {
-        "zh": "首个模组 Yuashie Core 面向 Minecraft 26.2，目前仅搭建模组加载入口、日志、客户端隔离及构建流程，尚未加入物品、方块或玩法。原创代码采用 MIT 许可。自动构建不代表已完成游戏内测试，本站暂不提供安装包下载。",
-        "en": "Yuashie Core targets Minecraft 26.2. The foundation covers loading, logging, client isolation and builds; items, blocks and gameplay have not been added. Original code is MIT licensed. Automated builds do not imply in-game testing; no downloads are offered here yet.",
-        "ja": "Yuashie CoreはMinecraft 26.2向けです。読み込み・ログ・クライアント分離・ビルドの基盤のみで、アイテム・ブロック・ゲーム要素は未実装。独自コードはMITライセンスです。自動ビルドはゲーム内検証を意味せず、ここではまだ配布しません。"
+        "zh": "Yuashie Core 面向 Minecraft 26.2。开发候选已加入状态查询、管理员配置重载及无效配置保留，并通过独立服务器验证。客户端交互与普通玩家权限仍待验收；本站暂不提供正式安装包。原创代码采用 MIT 许可。",
+        "en": "Yuashie Core targets Minecraft 26.2. The development candidate adds status queries, admin configuration reload and preservation of valid settings on invalid input, verified on an isolated server. Client interaction and ordinary-player permissions still need acceptance; no official package is offered here. Original code is MIT licensed.",
+        "ja": "Yuashie CoreはMinecraft 26.2向けです。開発候補版に状態表示、管理者の設定再読込、不正な設定時の旧値保持を追加し、独立サーバーで検証しました。画面操作と一般プレイヤー権限は未検証で、正式パッケージは未配布です。独自コードはMITライセンスです。"
     },
     "status": {
         "zh": "开发中 · 尚未发布",
@@ -195,14 +195,14 @@ export const projects = [
         "ja": "GamePulse"
     },
     "summary": {
-        "zh": "开源的跨设备游戏匹配检测与通知项目，基础工程开发中。",
-        "en": "Open-source cross-device game matchmaking detection and notifications, with the foundation in development.",
-        "ja": "ゲームのマッチング検出と端末間通知を目指すオープンソース企画。基盤を開発中。"
+        "zh": "开源的跨设备游戏匹配检测与通知项目，正在验证英雄联盟与微信通知原型。",
+        "en": "Open-source cross-device matchmaking notifications, with a League of Legends and WeChat prototype under validation.",
+        "ja": "ゲームのマッチング検出と端末間通知を目指すオープンソース企画。LoL・WeChat通知の試作を検証中。"
     },
     "description": {
-        "zh": "GamePulse 以跨设备的游戏匹配检测和通知为项目方向，采用 MIT 许可。目前基础工程正在开发，本站仅提供介绍与源码入口；具体支持的游戏、设备和可用功能以仓库后续说明为准。",
-        "en": "GamePulse focuses on cross-device game matchmaking detection and notifications under the MIT license. Its foundation is under development. This page provides an introduction and source link; follow the repository for supported games, devices and available features.",
-        "ja": "GamePulseはゲームのマッチング検出と端末間通知を目指すMITライセンスのプロジェクトです。現在は基盤開発中。ここでは紹介とソースへのリンクを提供し、対応ゲーム・端末・機能は今後のリポジトリの案内をご確認ください。"
+        "zh": "原型通过本地画面识别检测英雄联盟匹配提示，并连接微信测试号通知；已补充重启后的绑定保存与重复通知保护。Windows 11 实战、正式微信权限和安装包仍待验证，尚未正式发布。项目采用 MIT 许可。",
+        "en": "The prototype detects League of Legends match prompts from local screen images and connects to WeChat test-account notifications, with persistent pairing and duplicate protection across restarts. Windows 11 live matches, production WeChat access and installers remain unverified. It is unreleased and MIT licensed.",
+        "ja": "試作版はローカル画面からLoLのマッチング通知を検出し、WeChatテストアカウントに接続します。再起動後のペアリング保存と重複通知防止を追加しました。Windows 11実戦、正式WeChat権限、インストーラーは未検証です。未公開・MITライセンスです。"
     },
     "status": {
         "zh": "开发中 · 尚未发布",

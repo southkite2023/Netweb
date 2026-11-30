@@ -2,7 +2,7 @@ import { selectionPayload, restoreSelection } from './subscription.js';
 import { AccountCalendar } from './account.js';
 const $ = s => document.querySelector(s);
 import { catalog, metadata } from './catalog.js';
-import { orderedGames, coverageLabel, availableTypes } from './presentation.js';
+import { orderedGames, coverageLabel, availableTypes, sourceRecords } from './presentation.js';
 import { dateReview } from './date-status.js';
 import { companies, companyOptions, matchesCompany } from './companies.js';
 import { gamesForRegion, followSiteLanguage, regionLabels } from './regions.js';
@@ -77,9 +77,7 @@ function dateRow(id,type,meta){
  const review=dateReview(id,type,meta),row=document.createElement('li');row.className='date-review';
  const title=document.createElement('strong');title.textContent=types[type]+'：'+review.label;row.append(title);
  const reason=document.createElement('p');reason.textContent=review.reason;row.append(reason);
- const original=meta.source_records?.[type]||[];
- const featured=type==='banner'?(meta.supplemental_banners||[]):[];
- const records=[...featured,...original.filter(row=>!featured.some(item=>item.id===row.id))];
+ const records=sourceRecords(meta,type);
  if(records.length){
   title.textContent=types[type]+'：来源已列出 '+records.length+' 条日期';
   const labels={confirmed:'已确认',inferred:'推算',estimated:'预计',unknown:'来源未标确认'};
@@ -181,7 +179,7 @@ function renderWikiAudit(data){
  const container=$('#wiki-audit');container.replaceChildren();
  for(const g of data.games){
   const m=metadata[g.game_id];if(!m)continue;
-  m.supplemental_banners=g.supplemental_banners||[];const monitor=g.monitor||{};m.event_count=g.event_count??m.event_count;m.event_types=g.event_types??m.event_types;m.server=g.server;m.coverage_types={...g.types,...monitor.source_types};m.source_records={...g.source_records,...monitor.source_records};m.source_reviews={...g.source_reviews,...monitor.source_reviews};m.date_summary={...m.date_summary,...g.date_summary,...monitor.date_summary};for(const t of monitor.covered_types||g.covered_types||[])if(m.coverage_types[t]!=='verified')delete m.date_summary[t];if(g.timeline_source)m.url=g.timeline_source.url;
+  m.supplemental_banners=g.supplemental_banners||[];m.supplemental_dates=g.supplemental_dates||[];const monitor=g.monitor||{};m.event_count=g.event_count??m.event_count;m.event_types=g.event_types??m.event_types;m.server=g.server;m.coverage_types={...g.types,...monitor.source_types};m.source_records={...g.source_records,...monitor.source_records};m.source_reviews={...g.source_reviews,...monitor.source_reviews};m.date_summary={...m.date_summary,...g.date_summary,...monitor.date_summary};for(const t of monitor.covered_types||g.covered_types||[])if(m.coverage_types[t]!=='verified')delete m.date_summary[t];if(g.timeline_source)m.url=g.timeline_source.url;
   m.label=coverageLabel(m)+(m.event_count?' · '+m.event_count+'条已收录日程':' · 暂无已收录日程');
   m.monitor_note=!g.monitor?'自动监测状态尚未读取；以下是逐项核查记录。':(monitor.mode==='auto'?'日期来源自动检查。':'目前只自动监测Wiki页面变化，不自动提取新日期。')+(monitor.error?'读取或解析失败，保留上次有效数据。':monitor.message||'')+(monitor.stale?'监测已延迟。':'');
   if(!gameList().some(([id])=>id===g.game_id))continue;
