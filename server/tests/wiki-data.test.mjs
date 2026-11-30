@@ -2,13 +2,45 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {wikiStatus} from '../src/wiki-data.js'
 import {readFile} from 'node:fs/promises'
-test('Wiki registry audits all 34 games; exported game events contain only Wiki evidence',async()=>{
+test('Wiki registry matches game subscriptions and Wiki events retain allowlisted evidence',async()=>{
  const base=new URL('../../public/assets/calendar/data/',import.meta.url)
  const registry=JSON.parse(await readFile(new URL('wiki-sources.json',base),'utf8'))
  const events=JSON.parse(await readFile(new URL('events.json',base),'utf8')).events
- assert.equal(registry.games.length,34);assert.equal(new Set(registry.games.map(g=>g.game_id)).size,34)
- for(const game of registry.games){assert.deepEqual(Object.keys(game.types).sort(),['banner','livestream','version_update']);assert.ok(game.note);assert.ok(game.sources.every(u=>registry.allowed_hosts.includes(new URL(u).hostname)))}
- for(const e of events.filter(e=>e.category==='game')){assert.ok(e.sources.length);assert.ok(e.sources.every(s=>s.provider==='wiki'&&registry.allowed_hosts.includes(new URL(s.url).hostname)));if(e.time_kind==='date')assert.ok(!e.end||!e.end.includes('T'))}
+ const subscriptions=JSON.parse(await readFile(new URL('subscriptions.json',base),'utf8'))
+ assert.deepEqual(registry.games.map(g=>g.game_id).sort(),[...subscriptions.games].sort());assert.equal(new Set(registry.games.map(g=>g.game_id)).size,registry.games.length)
+ for(const game of registry.games){
+  assert.deepEqual(Object.keys(game.types).sort(),['banner','livestream','version_update']);assert.ok(game.note)
+  assert.ok(game.sources.every(u=>registry.allowed_hosts.includes(new URL(u).hostname)||(game.timeline_source?.provider==='gameg'&&u==='https://www.gameg.site/')))
+ }
+ for(const e of events.filter(e=>e.category==='game'&&e.sources.some(s=>s.provider==='wiki'))){assert.ok(e.sources.length);assert.ok(e.sources.every(s=>s.provider==='wiki'&&registry.allowed_hosts.includes(new URL(s.url).hostname)));if(e.time_kind==='date')assert.ok(!e.end||!e.end.includes('T'))}
+})
+
+test('fresh global checks cannot hide failed or never-successful game sources',()=>{
+ const data={registry:{games:['old','never','invalid','fresh'].map(game_id=>({game_id}))},events:[],state:{updated_at:'2026-11-30T08:15:00Z',games:{
+  old:{checked_at:'2026-11-30T08:15:00Z',last_success_at:'2026-11-18T01:46:13Z',error:'HTTP Error 567'},
+  never:{checked_at:'2026-11-30T08:15:00Z',error:'Network is unreachable'},
+  invalid:{checked_at:'2026-11-30T08:15:00Z',last_success_at:'invalid'},
+  fresh:{checked_at:'2026-11-30T08:15:00Z',last_success_at:'2026-11-30T08:15:00Z'}
+ }}}
+ const status=wikiStatus(data,new Date('2026-11-30T08:20:00Z'))
+ assert.deepEqual(status.games.map(g=>[g.game_id,g.monitor.stale]),[['old',true],['never',true],['invalid',true],['fresh',false]])
+ assert.equal(status.games[0].monitor.last_success_at,'2026-11-18T01:46:13Z')
+ assert.equal(status.games[0].monitor.error,'HTTP Error 567')
+})
+
+test('transient source failure keeps recent data fresh while preserving the error',()=>{
+ const data={registry:{games:[{game_id:'a'}]},events:[],state:{updated_at:'2026-11-30T08:15:00Z',games:{a:{last_success_at:'2026-11-30T08:10:00Z',error:'403'}}}}
+ const monitor=wikiStatus(data,new Date('2026-11-30T08:20:00Z')).games[0].monitor
+ assert.equal(monitor.stale,false)
+ assert.equal(monitor.error,'403')
+ assert.equal(wikiStatus(data,new Date('2026-11-30T08:30:01Z')).games[0].monitor.stale,true)
+})
+
+test('stopped or invalid global monitor stays stale even with a recent source success',()=>{
+ for(const updated_at of ['2026-11-30T07:00:00Z','invalid',undefined]){
+  const data={registry:{games:[{game_id:'a'}]},events:[],state:{updated_at,games:{a:{last_success_at:'2026-11-30T08:15:00Z'}}}}
+  assert.equal(wikiStatus(data,new Date('2026-11-30T08:20:00Z')).games[0].monitor.stale,true)
+ }
 })
 test('status exposes delayed monitor and missing types without claiming no events',()=>{
  const data={registry:{checked_on:'2026-11-02',games:[{game_id:'a',types:{livestream:'pending'},sources:[]}]},events:[],state:{updated_at:'2026-11-02T00:00:00Z',games:{a:{mode:'watch',error:'403'}}}}

@@ -35,7 +35,7 @@ export function registerMinecraft(app,{pool,requireUser,bridge=minecraftBridge,t
       await audit(row.user_id,'whitelist_sync_failed',row.minecraft_uuid)
     }
   }
-  app.get('/api/minecraft/config',async(_,reply)=>{reply.header('Cache-Control','no-store');return {enabled:true,mode:'java-name',server:'139.155.146.68:25565'}})
+  app.get('/api/minecraft/config',async(_,reply)=>{reply.header('Cache-Control','no-store');return {enabled:true,mode:'java-name',server:'mc.yuashie.cn'}})
   app.get('/api/minecraft/me',async(req,reply)=>{
     reply.header('Cache-Control','no-store'); const user=await requireUser(req,reply);if(!user)return
     const {rows}=await pool.query('SELECT * FROM minecraft_accounts WHERE user_id=$1',[user.id]); const row=rows[0];let access='unknown'

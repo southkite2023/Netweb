@@ -15,10 +15,13 @@ export async function loadWikiData() {
 }
 export function wikiStatus(data, now=new Date()) {
   const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(now)
+  const expired=value=>!value||!Number.isFinite(Date.parse(value))||now-Date.parse(value)>20*60*1000
+  const taskStale=expired(data.state?.updated_at)
   return {checked_on:data.registry.checked_on, updated_at:data.state?.updated_at||null,interval_minutes:5,games:data.registry.games.map(g=>{
     const events=data.events.filter(e=>e.game?.game_id===g.game_id&&e.schedule_state==='scheduled'&&(e.end||e.start)?.slice(0,10)>=today)
     const monitor=data.state?.games?.[g.game_id]
-    const stale=!data.state?.updated_at||now-new Date(data.state.updated_at)>20*60*1000
+    // A running task can keep failing one source while updating the others.
+    const stale=taskStale||expired(monitor?.last_success_at)
     return {...g,event_count:events.length,event_types:[...new Set(events.map(e=>e.event_type))],monitor:monitor?{...monitor,stale}:{mode:g.adapter?'auto':'watch',stale:true,message:'监测尚未运行；当前为已核验Wiki快照'}}
   })}
 }

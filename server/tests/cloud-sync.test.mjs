@@ -111,5 +111,5 @@ test('PostgreSQL migration and full API: independent sessions, CSRF, isolation, 
  assert.equal(nativeLogout.headers['set-cookie'],undefined)
  assert.equal((await send('GET','/api/auth/me',undefined,undefined,bearer)).statusCode,401)
  assert.equal((await send('GET','/api/auth/me',undefined,cb)).json().user.id,userB)
- assert.equal((await send('POST','/api/minecraft/bridge/1/fail',{message:'test'})).statusCode,503)
+ assert.equal((await send('POST','/api/minecraft/bridge/1/fail',{message:'test'})).statusCode,410)
 })

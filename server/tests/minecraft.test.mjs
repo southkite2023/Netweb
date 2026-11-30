@@ -22,7 +22,7 @@ test('name submission synchronizes through native bridge and records result',asy
  registerMinecraft(app,{pool,requireUser:async()=>({id:1}),transport,bridge:async(op,account)=>{assert.equal(op,'add');assert.equal(account.minecraft_uuid,uuid);adds++;return {ok:true,present:true}}})
  const result=await app.inject({method:'POST',url:'/api/minecraft/bind',payload:{minecraftName:'MR_SouthKite'}})
  assert.equal(result.statusCode,200);assert.equal(result.json().account.status,'active');assert.equal(adds,1)
- assert.equal((await app.inject('/api/minecraft/config')).json().mode,'java-name');await app.close()
+ assert.deepEqual((await app.inject('/api/minecraft/config')).json(),{enabled:true,mode:'java-name',server:'mc.yuashie.cn'});await app.close()
 })
 test('failed official lookup never reaches whitelist bridge',async()=>{
  const app=Fastify();let calls=0

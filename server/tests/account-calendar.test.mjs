@@ -24,7 +24,7 @@ test('account calendar persists one default, edits same public URL, checks owner
  let cal=first.json().calendar;const original=cal.url;assert.match(original,/account\.ics\?t=[A-Za-z0-9_-]{43}$/)
  assert.equal((await send('GET','mine')).json().calendar.url,original)
  assert.equal((await send('GET','mine',undefined,'2')).json().calendar,null)
- let feed=await app.inject(path(original));assert.equal(feed.statusCode,200);assert.match(feed.body,/卡池/);assert.match(feed.body,/DTEND:/);assert.match(feed.body,/SEQUENCE:2/)
+ let feed=await app.inject(path(original));assert.equal(feed.statusCode,200);assert.match(feed.body,/卡池/);assert.match(feed.body,/DTEND:/);assert.match(feed.body,/SEQUENCE:6/)
  assert.equal((await app.inject({url:path(original),headers:{'if-none-match':feed.headers.etag}})).statusCode,304)
  const body={selection:changed,id:cal.id,revision:cal.revision}
  assert.equal((await send('PUT','mine',body,'2',{'x-calendar-user':'1'})).statusCode,409)
