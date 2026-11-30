@@ -1,16 +1,27 @@
 import { readFile } from 'node:fs/promises'
 const DATA = new URL('../../dist/assets/calendar/data/', import.meta.url)
 const STATE = new URL('../../calendar-state/wiki-state.json', import.meta.url)
+// Explicit identities for the already-published 7.2 first-phase supplements.
+const existingSupplementSources={
+  'ff38f7cc-ba4a-5531-970a-7938bf58a1b0':'gameg:genshin-impact/cn/event/banner-7-2-phase1:start',
+  'dc86e629-7ef2-5e1a-8d09-dbe4d02f8264':'gameg:genshin-impact/cn/event/banner-7-2-phase1:end',
+}
+export function mergeOfficialSupplements(snapshotEvents, monitoredEvents=snapshotEvents) {
+  const events=monitoredEvents.filter(e=>!e.official_supplement)
+  for(const e of snapshotEvents.filter(e=>e.official_supplement)){
+    // Only an explicit source identity can cover a supplement. Separate pools may share a day.
+    const sourceKey=e.covered_by_source_key||existingSupplementSources[e.id]
+    const covered=events.some(x=>x.id===e.id||(sourceKey&&x.source_key===sourceKey&&x.game?.game_id===e.game?.game_id&&x.game?.server===e.game?.server))
+    if(!covered)events.push(e)
+  }
+  return events
+}
 export async function loadWikiData() {
   const [catalog, snapshot, registry] = await Promise.all(['subscriptions.json','events.json','wiki-sources.json'].map(async name=>JSON.parse(await readFile(new URL(name,DATA),'utf8'))))
   let state
   try { state=JSON.parse(await readFile(STATE,'utf8')); if(!Array.isArray(state.events))state=null } catch { state=null }
   // A timer never modifies the deployed snapshot; a broken state falls back to that verified Wiki snapshot.
-  const events=(state?.events||snapshot.events).filter(e=>!e.official_supplement)
-  for(const e of snapshot.events.filter(e=>e.official_supplement)){
-    const covered=events.some(x=>x.game?.game_id===e.game.game_id&&x.event_type==='banner'&&x.start?.slice(0,10)===e.start.slice(0,10)&&x.source_key?.endsWith(':'+e.boundary))
-    if(!covered)events.push(e)
-  }
+  const events=mergeOfficialSupplements(snapshot.events,state?.events)
   return { catalog, events, registry, state }
 }
 export function wikiStatus(data, now=new Date()) {

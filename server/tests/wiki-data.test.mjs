@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {wikiStatus} from '../src/wiki-data.js'
+import {wikiStatus,mergeOfficialSupplements} from '../src/wiki-data.js'
 import {readFile} from 'node:fs/promises'
 test('Wiki registry matches game subscriptions and Wiki events retain allowlisted evidence',async()=>{
  const base=new URL('../../public/assets/calendar/data/',import.meta.url)
@@ -45,4 +45,22 @@ test('stopped or invalid global monitor stays stale even with a recent source su
 test('status exposes delayed monitor and missing types without claiming no events',()=>{
  const data={registry:{checked_on:'2026-11-02',games:[{game_id:'a',types:{livestream:'pending'},sources:[]}]},events:[],state:{updated_at:'2026-11-02T00:00:00Z',games:{a:{mode:'watch',error:'403'}}}}
  const status=wikiStatus(data,new Date('2026-11-02T01:00:00Z'));assert.equal(status.games[0].monitor.stale,true);assert.equal(status.games[0].types.livestream,'pending');assert.equal(status.games[0].event_count,0);assert.equal(status.games[0].monitor.error,'403')
+})
+
+test('different pools on the same day keep their existing UIDs and refreshed official records',()=>{
+ const common={game:{game_id:'a',server:'cn'},event_type:'banner',boundary:'start',start:'2026-11-24T05:00:00+08:00'}
+ const upstream={...common,id:'upstream-pool',source_key:'gameg:a/cn/event/pool-one:start'}
+ const official={...common,id:'official-pool',official_supplement:true,title:'Different pool'}
+ const merged=mergeOfficialSupplements([official],[upstream,{...official,title:'Old cached title'}])
+ assert.deepEqual(merged.map(e=>e.id),['upstream-pool','official-pool'])
+ assert.equal(merged[1].title,'Different pool')
+ assert.deepEqual(mergeOfficialSupplements([official]),[official])
+})
+
+test('only an explicitly mapped source in the same server covers an official supplement',()=>{
+ const upstream={id:'existing-uid',game:{game_id:'a',server:'cn'},source_key:'gameg:a/cn/event/known-pool:end'}
+ const official={id:'official-uid',game:{game_id:'a',server:'cn'},official_supplement:true,covered_by_source_key:upstream.source_key}
+ assert.deepEqual(mergeOfficialSupplements([official],[upstream]),[upstream])
+ assert.equal(mergeOfficialSupplements([official],[{...upstream,game:{game_id:'a',server:'global'}}]).length,2)
+ assert.equal(mergeOfficialSupplements([official],[{...upstream,source_key:'gameg:a/cn/event/other-pool:end'}]).length,2)
 })
