@@ -2892,7 +2892,43 @@ export const metadata = {
         }
       ]
     },
-    "source_provider": "gameg"
+    "source_provider": "gameg",
+    "supplemental_banners": [
+      {
+        "id": "reverse1999-evelyn-20261126",
+        "name": "证据列队舞 · 伊芙琳",
+        "start": "2026-11-26T05:00:00+08:00",
+        "end": "2026-12-10T04:59:00+08:00",
+        "provider": "重返未来1999 官方公告",
+        "url": "https://www.taptap.cn/moment/874726606013202625?group_id=307118",
+        "note": "原文：11/26 5:00–12/10 4:59；按国服北京时间记录。",
+        "certainty": {
+          "start": "confirmed",
+          "end": "confirmed"
+        },
+        "sources": [
+          "https://www.taptap.cn/moment/874726606013202625?group_id=307118"
+        ],
+        "checked_on": "2026-11-30"
+      },
+      {
+        "id": "reverse1999-chengheguang-20261124",
+        "name": "鸿羽若有凌云志 · 程和光",
+        "start": "2026-11-24T05:00:00+08:00",
+        "end": "2026-12-08T04:59:00+08:00",
+        "provider": "重返未来1999 官方公告",
+        "url": "https://www.taptap.cn/moment/872916673949076626?group_id=307118",
+        "note": "原文：11/24 5:00–12/8 4:59；按国服北京时间记录。",
+        "certainty": {
+          "start": "confirmed",
+          "end": "confirmed"
+        },
+        "sources": [
+          "https://www.taptap.cn/moment/872916673949076626?group_id=307118"
+        ],
+        "checked_on": "2026-11-30"
+      }
+    ]
   },
   "azurlane": {
     "label": "GameG · 国服日期",
@@ -3055,7 +3091,26 @@ export const metadata = {
         }
       ]
     },
-    "source_provider": "gameg"
+    "source_provider": "gameg",
+    "supplemental_banners": [
+      {
+        "id": "azurlane-truth-academy-20261124",
+        "name": "真理学院的转校生 · 莫洛托夫、锡诺普限时建造",
+        "start": "2026-11-24",
+        "end": "2026-12-10",
+        "provider": "碧蓝航线 官方公告",
+        "url": "https://www.taptap.cn/moment/873989096031126872?group_id=2657",
+        "note": "11月24日维护后开启，12月10日维护开始时结束；具体钟点未公布，本条仅生成日期提醒，不以计划维护结束代替实际开服。",
+        "certainty": {
+          "start": "confirmed",
+          "end": "confirmed"
+        },
+        "sources": [
+          "https://www.taptap.cn/moment/873989096031126872?group_id=2657"
+        ],
+        "checked_on": "2026-11-30"
+      }
+    ]
   },
   "bluearchive": {
     "label": "0/3 类已核实",
@@ -3776,7 +3831,26 @@ export const metadata = {
         }
       ]
     },
-    "source_provider": "gameg"
+    "source_provider": "gameg",
+    "supplemental_banners": [
+      {
+        "id": "deepspace-dream-restart-20261106",
+        "name": "待异梦重启",
+        "start": "2026-11-06",
+        "end": "2026-11-24T04:59:00+08:00",
+        "certainty": {
+          "start": "confirmed",
+          "end": "confirmed"
+        },
+        "provider": "恋与深空 官方公告",
+        "url": "https://deepspace.papegames.com/news/89",
+        "sources": [
+          "https://webstatic.papegames.com/4dc89ef7196d7363/activity/images/20261104/BTOGvlLxscEB8sF3.png"
+        ],
+        "note": "历史排期：11月6日更新后开启，11月24日4:59结束，现已结束。开始钟点未公布，仅按日期生成开始提醒；时间按国服北京时间记录。",
+        "checked_on": "2026-11-30"
+      }
+    ]
   },
   "infinitynikki": {
     "label": "1/3 类已核实",
